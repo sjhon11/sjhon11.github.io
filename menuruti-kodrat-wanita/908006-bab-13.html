@@ -1,910 +1,542 @@
-<!DOCTYPE html>
-<html class="staticrypt-html">
-    <head>
-        <meta charset="utf-8" />
-        <title>Masukkan password</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-        <!-- do not cache this page -->
-        <meta http-equiv="cache-control" content="max-age=0" />
-        <meta http-equiv="cache-control" content="no-cache" />
-        <meta http-equiv="expires" content="0" />
-        <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
-        <meta http-equiv="pragma" content="no-cache" />
-
-        <style>
-            .staticrypt-hr {
-                margin-top: 20px;
-                margin-bottom: 20px;
-                border: 0;
-                border-top: 1px solid #eee;
-            }
-
-            .staticrypt-page {
-                width: 360px;
-                padding: 8% 0 0;
-                margin: auto;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-form {
-                position: relative;
-                z-index: 1;
-                background: #ffffff;
-                max-width: 360px;
-                margin: 0 auto 100px;
-                padding: 45px;
-                text-align: center;
-                box-shadow: 0 0 20px 0 rgba(0, 0, 0, 0.2), 0 5px 5px 0 rgba(0, 0, 0, 0.24);
-            }
-
-            .staticrypt-form input[type="password"],
-            input[type="text"] {
-                background: inherit;
-                border: 0;
-                box-sizing: border-box; /* This ensures padding is included in the total width */
-                font-size: 14px;
-                outline: 0;
-                padding: 15px 30px 15px 15px; /* Adjust the padding to ensure there is space for the icon */
-                width: 100%;
-            }
-
-            .staticrypt-password-container {
-                position: relative;
-                outline: 0;
-                background: #f2f2f2;
-                width: 100%;
-                border: 0;
-                margin: 0 0 15px;
-                box-sizing: border-box;
-            }
-
-            .staticrypt-toggle-password-visibility {
-                cursor: pointer;
-                height: 20px;
-                opacity: 60%;
-                padding: 13px;
-                position: absolute;
-                right: 0;
-                top: 50%;
-                transform: translateY(-50%);
-                width: 20px;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button {
-                text-transform: uppercase;
-                outline: 0;
-                background: #4CAF50;
-                width: 100%;
-                border: 0;
-                padding: 15px;
-                color: #ffffff;
-                font-size: 14px;
-                cursor: pointer;
-            }
-
-            .staticrypt-form .staticrypt-decrypt-button:hover,
-            .staticrypt-form .staticrypt-decrypt-button:active,
-            .staticrypt-form .staticrypt-decrypt-button:focus {
-                background: #4CAF50;
-                filter: brightness(92%);
-            }
-
-            .staticrypt-html {
-                height: 100%;
-            }
-
-            .staticrypt-body {
-                height: 100%;
-                margin: 0;
-            }
-
-            .staticrypt-content {
-                height: 100%;
-                margin-bottom: 1em;
-                background: #76B852;
-                font-family: "Arial", sans-serif;
-                -webkit-font-smoothing: antialiased;
-                -moz-osx-font-smoothing: grayscale;
-            }
-
-            .staticrypt-instructions {
-                margin-top: -1em;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-title {
-                font-size: 1.5em;
-            }
-
-            label.staticrypt-remember {
-                display: flex;
-                align-items: center;
-                margin-bottom: 1em;
-            }
-
-            .staticrypt-remember input[type="checkbox"] {
-                transform: scale(1.5);
-                margin-right: 1em;
-            }
-
-            .hidden {
-                display: none !important;
-            }
-
-            .staticrypt-spinner-container {
-                height: 100%;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-            }
-
-            .staticrypt-spinner {
-                display: inline-block;
-                width: 2rem;
-                height: 2rem;
-                vertical-align: text-bottom;
-                border: 0.25em solid gray;
-                border-right-color: transparent;
-                border-radius: 50%;
-                -webkit-animation: spinner-border 0.75s linear infinite;
-                animation: spinner-border 0.75s linear infinite;
-                animation-duration: 0.75s;
-                animation-timing-function: linear;
-                animation-delay: 0s;
-                animation-iteration-count: infinite;
-                animation-direction: normal;
-                animation-fill-mode: none;
-                animation-play-state: running;
-                animation-name: spinner-border;
-            }
-
-            @keyframes spinner-border {
-                100% {
-                    transform: rotate(360deg);
-                }
-            }
-
-            @media screen and (-webkit-min-device-pixel-ratio: 0) {
-                .staticrypt-form input[type="password"],
-                input[type="text"] {
-                    font-size: 16px;
-                }
-            }
-        </style>
-
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
-        <style>
-            .staticrypt-content{background:#f5ebe0 !important;font-family:'Poppins',sans-serif !important;color:#3b2a22;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px}
-            .staticrypt-page{width:400px;max-width:100%;padding:0;margin:auto}
-            .staticrypt-form{background:#fffaf4 !important;border:1px solid #e6d6c6;border-radius:22px;box-shadow:0 6px 0 #8b3a2b !important;padding:40px 32px 34px !important;margin:0 auto !important;max-width:400px}
-            .staticrypt-instructions{margin:0 0 4px}
-            .staticrypt-title{font-family:'Lora',serif !important;color:#8b3a2b !important;font-weight:600;font-size:1.6em;margin:0 0 6px;line-height:1.3}
-            .staticrypt-instructions p:not(.staticrypt-title){color:#7a6a60;font-size:14px;margin:0}
-            .staticrypt-hr{border:0;border-top:1px solid #e6d6c6 !important;margin:20px 0}
-            .staticrypt-password-container{background:#f5ebe0 !important;border:1px solid #e6d6c6;border-radius:999px !important;margin:0 0 16px !important}
-            .staticrypt-form input[type="password"],.staticrypt-form input[type="text"]{color:#3b2a22 !important;padding:15px 46px 15px 22px !important;font-size:15px}
-            .staticrypt-form input::placeholder{color:#b3a398}
-            .staticrypt-toggle-password-visibility{opacity:.5}
-            .staticrypt-form .staticrypt-decrypt-button{background:#8b3a2b !important;color:#fff !important;border-radius:999px !important;text-transform:none !important;font-family:'Poppins',sans-serif !important;font-weight:600;font-size:15px;padding:14px !important;letter-spacing:.2px}
-            label.staticrypt-remember{color:#7a6a60;font-size:13px;justify-content:center}
-        </style>
-    </head>
-
-    <body class="staticrypt-body">
-        <div id="staticrypt_loading" class="staticrypt-spinner-container">
-            <div class="staticrypt-spinner"></div>
-        </div>
-
-        <div id="staticrypt_content" class="staticrypt-content hidden">
-            <div class="staticrypt-page">
-                <div class="staticrypt-form">
-                    <div class="staticrypt-instructions">
-                        <p class="staticrypt-title">Masukkan password</p>
-                        <p></p>
-                    </div>
-
-                    <hr class="staticrypt-hr" />
-
-                    <form id="staticrypt-form" action="#" method="post">
-                        <div class="staticrypt-password-container">
-                            <input
-                                id="staticrypt-password"
-                                type="password"
-                                name="password"
-                                placeholder="Kata sandi"
-                                autofocus
-                            />
-
-                            <img
-                                class="staticrypt-toggle-password-visibility"
-                                alt="Show password"
-                                title="Show password"
-                                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg=="
-                            />
-                        </div>
-
-                        <label id="staticrypt-remember-label" class="staticrypt-remember hidden">
-                            <input id="staticrypt-remember" type="checkbox" name="remember" />
-                            Remember me
-                        </label>
-
-                        <input type="submit" class="staticrypt-decrypt-button" value="Buka cerita" />
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <script>
-            // these variables will be filled when generating the file - the template format is 'variable_name'
-            const staticryptInitiator = ((function(){
-  const exports = {};
-  const cryptoEngine = ((function(){
-  const exports = {};
-  const { subtle } = crypto;
-
-const IV_BITS = 16 * 8;
-const HEX_BITS = 4;
-const ENCRYPTION_ALGO = "AES-CBC";
-
-/**
- * Translates between utf8 encoded hexadecimal strings
- * and Uint8Array bytes.
- */
-const HexEncoder = {
-    /**
-     * hex string -> bytes
-     * @param {string} hexString
-     * @returns {Uint8Array}
-     */
-    parse: function (hexString) {
-        if (hexString.length % 2 !== 0) throw "Invalid hexString";
-        const arrayBuffer = new Uint8Array(hexString.length / 2);
-
-        for (let i = 0; i < hexString.length; i += 2) {
-            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
-            if (isNaN(byteValue)) {
-                throw "Invalid hexString";
-            }
-            arrayBuffer[i / 2] = byteValue;
-        }
-        return arrayBuffer;
-    },
-
-    /**
-     * bytes -> hex string
-     * @param {Uint8Array} bytes
-     * @returns {string}
-     */
-    stringify: function (bytes) {
-        const hexBytes = [];
-
-        for (let i = 0; i < bytes.length; ++i) {
-            let byteString = bytes[i].toString(16);
-            if (byteString.length < 2) {
-                byteString = "0" + byteString;
-            }
-            hexBytes.push(byteString);
-        }
-        return hexBytes.join("");
-    },
-};
-
-/**
- * Translates between utf8 strings and Uint8Array bytes.
- */
-const UTF8Encoder = {
-    parse: function (str) {
-        return new TextEncoder().encode(str);
-    },
-
-    stringify: function (bytes) {
-        return new TextDecoder().decode(bytes);
-    },
-};
-
-/**
- * Salt and encrypt a msg with a password.
- */
-async function encrypt(msg, hashedPassword) {
-    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
-    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
-    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
-
-    const encrypted = await subtle.encrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        UTF8Encoder.parse(msg)
-    );
-
-    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
-    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
-}
-exports.encrypt = encrypt;
-
-/**
- * Decrypt a salted msg using a password.
- *
- * @param {string} encryptedMsg
- * @param {string} hashedPassword
- * @returns {Promise<string>}
- */
-async function decrypt(encryptedMsg, hashedPassword) {
-    const ivLength = IV_BITS / HEX_BITS;
-    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
-    const encrypted = encryptedMsg.substring(ivLength);
-
-    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
-
-    const outBuffer = await subtle.decrypt(
-        {
-            name: ENCRYPTION_ALGO,
-            iv: iv,
-        },
-        key,
-        HexEncoder.parse(encrypted)
-    );
-
-    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
-}
-exports.decrypt = decrypt;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-async function hashPassword(password, salt) {
-    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
-    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
-    let hashedPassword = await hashLegacyRound(password, salt);
-
-    hashedPassword = await hashSecondRound(hashedPassword, salt);
-
-    return hashThirdRound(hashedPassword, salt);
-}
-exports.hashPassword = hashPassword;
-
-/**
- * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
- * compatibility.
- *
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
-function hashLegacyRound(password, salt) {
-    return pbkdf2(password, salt, 1000, "SHA-1");
-}
-exports.hashLegacyRound = hashLegacyRound;
-
-/**
- * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
- * remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashSecondRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
-}
-exports.hashSecondRound = hashSecondRound;
-
-/**
- * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
- * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
- *
- * @param hashedPassword
- * @param salt
- * @returns {Promise<string>}
- */
-function hashThirdRound(hashedPassword, salt) {
-    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
-}
-exports.hashThirdRound = hashThirdRound;
-
-/**
- * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
- *
- * @param {string} password
- * @param {string} salt
- * @param {int} iterations
- * @param {string} hashAlgorithm
- * @returns {Promise<string>}
- */
-async function pbkdf2(password, salt, iterations, hashAlgorithm) {
-    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
-
-    const keyBytes = await subtle.deriveBits(
-        {
-            name: "PBKDF2",
-            hash: hashAlgorithm,
-            iterations,
-            salt: UTF8Encoder.parse(salt),
-        },
-        key,
-        256
-    );
-
-    return HexEncoder.stringify(new Uint8Array(keyBytes));
-}
-
-function generateRandomSalt() {
-    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
-
-    return HexEncoder.stringify(new Uint8Array(bytes));
-}
-exports.generateRandomSalt = generateRandomSalt;
-
-async function signMessage(hashedPassword, message) {
-    const key = await subtle.importKey(
-        "raw",
-        HexEncoder.parse(hashedPassword),
-        {
-            name: "HMAC",
-            hash: "SHA-256",
-        },
-        false,
-        ["sign"]
-    );
-    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
-
-    return HexEncoder.stringify(new Uint8Array(signature));
-}
-exports.signMessage = signMessage;
-
-function getRandomAlphanum() {
-    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-
-    let byteArray;
-    let parsedInt;
-
-    // Keep generating new random bytes until we get a value that falls
-    // within a range that can be evenly divided by possibleCharacters.length
-    do {
-        byteArray = crypto.getRandomValues(new Uint8Array(1));
-        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
-        parsedInt = byteArray[0] & 0xff;
-    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
-
-    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
-    const randomIndex = parsedInt % possibleCharacters.length;
-
-    return possibleCharacters[randomIndex];
-}
-
-/**
- * Generate a random string of a given length.
- *
- * @param {int} length
- * @returns {string}
- */
-function generateRandomString(length) {
-    let randomString = "";
-
-    for (let i = 0; i < length; i++) {
-        randomString += getRandomAlphanum();
-    }
-
-    return randomString;
-}
-exports.generateRandomString = generateRandomString;
-
-  return exports;
-})());
-const codec = ((function(){
-  const exports = {};
-  /**
- * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
- *
- * @param cryptoEngine - the engine to use for encryption / decryption
- */
-function init(cryptoEngine) {
-    const exports = {};
-
-    /**
-     * Top-level function for encoding a message.
-     * Includes password hashing, encryption, and signing.
-     *
-     * @param {string} msg
-     * @param {string} password
-     * @param {string} salt
-     *
-     * @returns {string} The encoded text
-     */
-    async function encode(msg, password, salt) {
-        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
-
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encode = encode;
-
-    /**
-     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
-     * we don't need to hash the password multiple times.
-     *
-     * @param {string} msg
-     * @param {string} hashedPassword
-     *
-     * @returns {string} The encoded text
-     */
-    async function encodeWithHashedPassword(msg, hashedPassword) {
-        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
-
-        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
-        // it in localStorage safely, we don't use the clear text password)
-        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
-
-        return hmac + encrypted;
-    }
-    exports.encodeWithHashedPassword = encodeWithHashedPassword;
-
-    /**
-     * Top-level function for decoding a message.
-     * Includes signature check and decryption.
-     *
-     * @param {string} signedMsg
-     * @param {string} hashedPassword
-     * @param {string} salt
-     * @param {int} backwardCompatibleAttempt
-     * @param {string} originalPassword
-     *
-     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
-     */
-    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
-        const encryptedHMAC = signedMsg.substring(0, 64);
-        const encryptedMsg = signedMsg.substring(64);
-        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
-
-        if (decryptedHMAC !== encryptedHMAC) {
-            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
-            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
-            originalPassword = originalPassword || hashedPassword;
-            if (backwardCompatibleAttempt === 0) {
-                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-            if (backwardCompatibleAttempt === 1) {
-                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
-                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
-
-                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
-            }
-
-            return { success: false, message: "Signature mismatch" };
-        }
-
-        return {
-            success: true,
-            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
-        };
-    }
-    exports.decode = decode;
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-const decode = codec.init(cryptoEngine).decode;
-
-/**
- * Initialize the staticrypt module, that exposes functions callbable by the password_template.
- *
- * @param {{
- *  staticryptEncryptedMsgUniqueVariableName: string,
- *  isRememberEnabled: boolean,
- *  rememberDurationInDays: number,
- *  staticryptSaltUniqueVariableName: string,
- * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
- *
- * @param {{
- *  rememberExpirationKey: string,
- *  rememberPassphraseKey: string,
- *  replaceHtmlCallback: function,
- *  clearLocalStorageCallback: function,
- * }} templateConfig - object of data that can be configured by a custom password_template.
- */
-function init(staticryptConfig, templateConfig) {
-    const exports = {};
-
-    /**
-     * Decrypt our encrypted page, replace the whole HTML.
-     *
-     * @param {string} hashedPassword
-     * @returns {Promise<boolean>}
-     */
-    async function decryptAndReplaceHtml(hashedPassword) {
-        const { staticryptEncryptedMsgUniqueVariableName, staticryptSaltUniqueVariableName } = staticryptConfig;
-        const { replaceHtmlCallback } = templateConfig;
-
-        const result = await decode(
-            staticryptEncryptedMsgUniqueVariableName,
-            hashedPassword,
-            staticryptSaltUniqueVariableName
-        );
-        if (!result.success) {
-            return false;
-        }
-        const plainHTML = result.decoded;
-
-        // if the user configured a callback call it, otherwise just replace the whole HTML
-        if (typeof replaceHtmlCallback === "function") {
-            replaceHtmlCallback(plainHTML);
-        } else {
-            document.write(plainHTML);
-            document.close();
-        }
-
-        return true;
-    }
-
-    /**
-     * Attempt to decrypt the page and replace the whole HTML.
-     *
-     * @param {string} password
-     * @param {boolean} isRememberChecked
-     *
-     * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
-     *   expose more information in the future we can do it without breaking the password_template
-     */
-    async function handleDecryptionOfPage(password, isRememberChecked) {
-        const { staticryptSaltUniqueVariableName } = staticryptConfig;
-
-        // decrypt and replace the whole page
-        const hashedPassword = await cryptoEngine.hashPassword(password, staticryptSaltUniqueVariableName);
-        return handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked);
-    }
-    exports.handleDecryptionOfPage = handleDecryptionOfPage;
-
-    async function handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked) {
-        const { isRememberEnabled, rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-        if (!isDecryptionSuccessful) {
-            return {
-                isSuccessful: false,
-                hashedPassword,
-            };
-        }
-
-        // remember the hashedPassword and set its expiration if necessary
-        if (isRememberEnabled && isRememberChecked) {
-            window.localStorage.setItem(rememberPassphraseKey, hashedPassword);
-
-            // set the expiration if the duration isn't 0 (meaning no expiration)
-            if (rememberDurationInDays > 0) {
-                window.localStorage.setItem(
-                    rememberExpirationKey,
-                    (new Date().getTime() + rememberDurationInDays * 24 * 60 * 60 * 1000).toString()
-                );
-            }
-        }
-
-        return {
-            isSuccessful: true,
-            hashedPassword,
-        };
-    }
-    exports.handleDecryptionOfPageFromHash = handleDecryptionOfPageFromHash;
-
-    /**
-     * Clear localstorage from staticrypt related values
-     */
-    function clearLocalStorage() {
-        const { clearLocalStorageCallback, rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        if (typeof clearLocalStorageCallback === "function") {
-            clearLocalStorageCallback();
-        } else {
-            localStorage.removeItem(rememberPassphraseKey);
-            localStorage.removeItem(rememberExpirationKey);
-        }
-    }
-
-    async function handleDecryptOnLoad() {
-        let isSuccessful = await decryptOnLoadFromUrl();
-
-        if (!isSuccessful) {
-            isSuccessful = await decryptOnLoadFromRememberMe();
-        }
-
-        return { isSuccessful };
-    }
-    exports.handleDecryptOnLoad = handleDecryptOnLoad;
-
-    /**
-     * Clear storage if we are logging out
-     *
-     * @returns {boolean} - whether we logged out
-     */
-    function logoutIfNeeded() {
-        const logoutKey = "staticrypt_logout";
-
-        // handle logout through query param
-        const queryParams = new URLSearchParams(window.location.search);
-        if (queryParams.has(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        // handle logout through URL fragment
-        const hash = window.location.hash.substring(1);
-        if (hash.includes(logoutKey)) {
-            clearLocalStorage();
-            return true;
-        }
-
-        return false;
-    }
-
-    /**
-     * To be called on load: check if we want to try to decrypt and replace the HTML with the decrypted content, and
-     * try to do it if needed.
-     *
-     * @returns {Promise<boolean>} true if we derypted and replaced the whole page, false otherwise
-     */
-    async function decryptOnLoadFromRememberMe() {
-        const { rememberDurationInDays } = staticryptConfig;
-        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
-
-        // if we are login out, terminate
-        if (logoutIfNeeded()) {
-            return false;
-        }
-
-        // if there is expiration configured, check if we're not beyond the expiration
-        if (rememberDurationInDays && rememberDurationInDays > 0) {
-            const expiration = localStorage.getItem(rememberExpirationKey),
-                isExpired = expiration && new Date().getTime() > parseInt(expiration);
-
-            if (isExpired) {
-                clearLocalStorage();
-                return false;
-            }
-        }
-
-        const hashedPassword = localStorage.getItem(rememberPassphraseKey);
-
-        if (hashedPassword) {
-            // try to decrypt
-            const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
-
-            // if the decryption is unsuccessful the password might be wrong - silently clear the saved data and let
-            // the user fill the password form again
-            if (!isDecryptionSuccessful) {
-                clearLocalStorage();
-                return false;
-            }
-
-            return true;
-        }
-
-        return false;
-    }
-
-    async function decryptOnLoadFromUrl() {
-        const passwordKey = "staticrypt_pwd";
-        const rememberMeKey = "remember_me";
-
-        // try to get the password from the query param (for backward compatibility - we now want to avoid this method,
-        // since it sends the hashed password to the server which isn't needed)
-        const queryParams = new URLSearchParams(window.location.search);
-        const hashedPasswordQuery = queryParams.get(passwordKey);
-        const rememberMeQuery = queryParams.get(rememberMeKey);
-
-        const urlFragment = window.location.hash.substring(1);
-        // get the password from the url fragment
-        const hashedPasswordRegexMatch = urlFragment.match(new RegExp(passwordKey + "=([^&]*)"));
-        const hashedPasswordFragment = hashedPasswordRegexMatch ? hashedPasswordRegexMatch[1] : null;
-        const rememberMeFragment = urlFragment.includes(rememberMeKey);
-
-        const hashedPassword = hashedPasswordFragment || hashedPasswordQuery;
-        const rememberMe = rememberMeFragment || rememberMeQuery;
-
-        if (hashedPassword) {
-            return handleDecryptionOfPageFromHash(hashedPassword, rememberMe);
-        }
-
-        return false;
-    }
-
-    return exports;
-}
-exports.init = init;
-
-  return exports;
-})());
-            const templateError = "Password salah, coba lagi.",
-                templateToggleAltShow = "Show password",
-                templateToggleAltHide = "Hide password",
-                isRememberEnabled = true,
-                staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"6ab880f4348e5923e30745bac0c18816b518f4d8dabc3b27ce995e58800418dc4a100fd1e7d2963dece791f9721775d6702e6a476671ec569d9d3a60b1cd5f11b76d377c5729581ca05cc90647e99e5534e1cc5347b0e6d0e826cf7c512d5a057f931098702e0d09f017bdf3374f7bf24e699ac7fe0e93576f4cc94c628ec1d415d4a8ce0997b617eb70e034b17978c716be7897826f4c64a113d08c97cb56d267d33470b5c110a8bb8ff1380204cc95a2042a8dbdd0e9957e881f6a6d9c839f51556b4852a286cb9e1721068c4285b8c0ab30afd69bfde2aa7cac1e510230fbcce79055de9f776aef75818e4e84e5aba610458f6cf85f278cfacb5214908808ad82b38ea065a5ed17759fe22d7bdd599bab346cceedb75488cb53fb47d51285c3e0975d6749d7ee0a286e80ba30cff63e49d40df20711d754f62650793f4628ce0c6272488ddd7b85eedd7915de19adb20bdda3d6b6be86a0f94ea00198e0333a8c9dfb6ac1600876c4af329f89ce4f6f23f8aeb858a5d4e8c9004ffbb3259e9ccbd572e07da834ecf770b7dad8a6bfce0e769372b3e43cc187447618a7d9613759f0f45623d14e619fdcf962e1b0c80866d70c00db9c6116ca9929a8beb5a4ca78c28077012b1459bf8e36dc5405655223950ec347300fefc30048df727e59c9b2802dd5804df613ba95f2b895acb87070b3984ae91182fe95c56822e6c653fc54ea5684d4226f0175c368efb2e9af24f91b29c1f42e6133779588c8c275b432e2326a5225c3326c5401a409a5f908b9cadecd089f078de569b4d258f166f5d4c2bed47ee5d787644c8f455eb39455cc04b7902c82bc19659981b271902faec92cbc476671a069c6c45839d7a0c8a141b952ebcab7e6b533b697d80958fc75a24a1fe751d4a3b0e023e7270e21be391c5bad39401ec680068ee4953cb85f0b696e4f035c6f7453bca178c3deee93fc3782fd282e4fd03ef5fc8b354e207fc4cfd9142b9e0d3ef3f5772f31466d6d3e9f11f325b072e57c56ee05fc14fbd43aa7011068b3d3688a19c30316899a1407a3b53b3ff9803fcbaf2e19133dd441a36266996a863d6e3a7aaf078b6bb5b192ed88d9ac47d4601d0de1d9d36b12392ec4370b4481e8a5a985fcf4a3bd79de0afb06200e217c87bbb679fdcae7143bdd4a371df84d3b283b78fbeac8be20671a056dd908f7cdb56a2a3e5b02d5940a3885769df461160246d1baa2197bea28e23fc8d284f2d4097449b07a4d8420f935ce208a3ece27fbdaa391abdc38b97e2494e82855d456009aa59423ef3b092ac9b406385b16a136a51c1a92dd3cfdc6114a2e3399e59491a72462d9bfa6dfda33024174a0c8076dc9c507e962ea2b82851666f3a321644650d142f937f470bfdd3b543f122698aeb8ddd6f59abcbb7f7afeebc3f1078ae650ae7516bc8456bd671a516de140b31cd3946284148775aaff51da5b762431fc98dc60bf87e5305bed4a8e373b9f3fbb86987b43c1fd93b4cdf3287b40b2dbc2b9cd6ee07bcab87973fd112f011b354a8fc9479083cff5aaee6e1068659386ce29dc411ff8393d628879bc50750188ae38af78fdfa040a4d088097d34544f6f99c4b4a8f3280f9a7a8d710ab84c9d581406fa3f46aca29fe86ba75e7e29489d51dcaae0870d92041933cc0f6980d0326a4068a41a5e5f3b8324895876eb67a23dec6c6e667bedd0d728822c0284bb3cfcc0832defcfc9a664302b1422159a326cdaaa5546feafbf0cc1f2048b09f1e47004eaaa6c165819ce6fb7183f72aae314c94449a953fef448729ec91b44e755ab4fdd64b0567e82d5c6b402bcc8e73c1427a0788f65641501ace3514e309acc22f256a4d863d57af13389e6d3b48e514af2a0433097bd515edc3b91d58c7d31a7381c7a8727e8e858da978bb20d44aea21f56234ae7ee8247ce007210d4ced33c5bfeac58275aa3dea2e528b654de0cb7e0830367425b55ffd3415a48528929b772c5e197a1122ebf7f36171174cf87147290a046968e6d1afbc0d4fe974ac57c139b53ca024dec7e9413819b1447bea92eae873cc1f1f2c0058c5acab428e5d854824b0bfb007792da9034df331ba201695226538c16d44a89700a9895afbf62f96cd9e8c83763a6e9e44090c017ce1e3b264fa68f53b56bb73cd29b52d4591f04d0c6a202ae5821985b71d9c1ac9c3d7c36275868656fa49d0fc40d188b820c18c6a8310d42bf017549e1c5b9715274f9416319b5fb2c866eac59ebf28dede12e7dc21cfdfcafde3666ad66c32c11592ea7192196b30d7d304eebc753c8bf5e6e7c4e8412964913d2869863943f253c0f75afbea9002df5c855e55470f0b7208697d6276e51fdbc5372bcc34ac253641ca93799175cde293171d071fe456892ed0eb7fdcd566ea7fdd7b1827e1f335446da53691f30fd719047d1eb15844a5f25e9c97e3f26be66210c357766f69f7c5030c5bf807fa99bc8b34b9eafe02e400fbf4f4d1a356cf15ec784b500f2bc7cac2732d7f46fddc16900b0be0bed8f34b10444d104efd2d2097f248e922482c9c4c14bce37c61133d3d308a820d66c22c216706cb6d4ddb5365579233724c251c2b41c1b7d9bc4ef9f9ac7182cacc6386b1efcf21db2b3bd81319ccd2e118318f87565dc4cc04d4e3892d62e1aa544b6da46c41779cb0ca280b47d41acdf9f69eb26a7ef1d2ca7c684ffb9fc9de1582a05fb289667328ceeb942dc426d65470b59972ee124283aeea17435f16cc91b40850f3c8d6a3e572919de4e876b14932f202c06785aa4d397a31ae4bfa568c1e0d3150523c82eb5307101d7f38bd2a2dd6de13a903e8bea3c6b3e6e4dbaf5c3193e7be3f0e003ba6b03e44d7f576088d327e5cff7b56206184cd205ce8c4a0cb67535595a1db822e3b9da10c4becbbff2b009d6b4b9788aa7ef0378808b9b2c02121a75609532e33fafecc0f50021706523bc652ef4869583952f3cfbc84897f0a6556f58af1d3ffbbfe1e773fca0bb7ec5d4e5b02075855a59bbed5ba474deb6171b05acdc928faf1ff424195f5abf1bc014a55fb8663205e3ce3de79a23f01b255427dd5a0fd99347697836c234b38e6569141c92cacf90d3022ec1376c4c30ba9ba25443eb7a802d4bba67ffb735e91ee86946c86efb64d672077cf853df486d3f10779d9f495de9befa41e7a6b45090355f93ea13095e7428576b6dba952aecb303fbe043aebb8bffc8bff3f625e1b810e972b88fb4e70a7bb002f4e4fb875644c066f56feea356f7ed304c3a8e6f7e009dbf595b3b6edbfe4154f9493647414a192a6e21cdf0365a605d30ec801bedb5fcaa2219e433abbcd6bab849b1f11002706ee0cb42c079f5edd15a9469d9277d7ed014c8a410d2d7e1e317648ad06d79fd44dba67bf33ce032ffdeb946bdbada5bd23565b6aad97c80aea3565e85ae43624fcaae4b4c4916dd875fd8632c5d7b7ecef6b696d806aabbd44f9469638e3d456d7b9ae69d0e1846580d1f36f36dbc1aedcd4271c6e55b37b0cf0a6b73c413511f794f6b9e631d3b4ebbbd65e1919325cd7b23c9396019b2a26d9fb99825a54ed6adf59d37e654baa85e6e866c01360f159fafe4282cf51c04dc123a634442bb92f48afec0387bdb5a9183d4fed86b3f0d20a42d9a7a7775535b0b22ddb1d39f1930ce3c37d440ae8ffffc0b559d6035384acb712b5f60d5730f46f9851b8dc7f8f7be55575f7c77fe9bb93801de168c20792a3bb32fc2b930cb1194d220fb0feb6fcd976f9b867f9c004a91a18a6c9460554014804ba2eb2bc44a31f1762d55a8660eb97a4c133b5e8175b1facd3e69bfac4233ee6fa9a23544b51e8ebaef2256d8f88b8f1c2a8deed5f64a21c8cca0b7bc7f4aa084592063e9f26bca8250ba555753c9bfc0b6e69a3cdd664143c19f485d17914684d9844528b2000544079451a187cf08b29f1a848e07971fd9a18862ab1bcde0160f2b9c204f3bc44d42868864739cb92cd134a63676ff4588b93bd72c75327f0d2218d94fcef89588a5b59dca4231e58a1467709259e5126184884c50b565db997127354257f8c81add14df5ef707148511e137d6671f3fc89e3ac79bd2e0bcd94efb4ffc867c6e9c71daccb26c347eb17663f383bcc1b37a8c5a2ba86d9db09438a986863b4c64ecbb822298cc686b31a3ad4be2ba5d261170f2873974cd41c450e4b0e1400311fbab16ab23c2c8dfe473d3cc8c88a3266a45288d9cf5148187eb7191ed332f61b85a194c8262c9d61a6c84aecb27e6cfb91876287b0d8d0a6b6c6832c5523dd004100835a0e71fc450cb7be1b8506fd046ab73c81b98a9ca5dcb9e78e97f0d04dad798d88385cba105bd8f8cdf3b4f57e5e19236687f49996eee5b093dc5c410550a43d69c9d53688e3b18edf5deeec17335307be9ef0c7075c0d7f487985155710dffed2743300a18fa66a8b7b1c72ef30c4aec43d0247531aec24b9066914944349d1a3e42b2e3c5cb06ffab951c3fbeee067f3657c63632a96938c9621aae5a58946bb69c258cd3f2e5c67cc9a77a727540cf17ceffacab46e5d8dc3500f1039eee4637344b2f690220a5105ca433c1acd9c358ebeb73deacf84f421c234fb0910a12bd39c9df4468c9317b35549c4eb776d088c4fecc53462e34605844ab6bff44f311c138180a383c1dc983bc7d3f3819f5f3b24b0ac539cd22128fbfc1e6b26858e930a540c7db2fcc9d7333be282d3f9f217b575a5d13a11b9a6acaff17f777af562df04d7c625a84116651e5796fa9b22dc8b7d644c34bd27056b3361f2dbe7f465e2af4b273e751469e9b3ebce45d58e51e6c8420dc6475fad9c9b26213379b68cb175470cc9caa07081200df4b1fd2ec87c2f4c4f654475b9777085bc18665a9c964951db7ee101aeca3123236286d81a71f7d0a64110383dcce7362d85b5df827b163a7a7e5bd4726f293785bc985e7ec3215c89a52f4c63bb8b2b4997172fd5a57755d3a925d981eaab2674501cab1414a8e934291d79fc5a35a85bc394319194c82ccf742846be81aab0ffb519a1856fe8c2d2cd0750cc732b0bdd8d6948ec6f8dab9cf976346c24a2aeac2a389a46c013db66a5c8381cf05197febc7c5e92dff5490d59e55a1c95b9cd0c1863c69b1db2ff28bad6edc8a6f24304ae257ab15d981bf71af2f3aacfa6f296f9b8d15f6b04d7585c1103b44b76b556b5678d547016255d5371b3429784a4b467a269cf8df4004efb804efa3af9f0d86767777beda3ee3709c9e7ff7a0cfdbefe5a16c95ba911daf3aaeb71dcb56c8f47a2d5f3d58e3b2f79987b4560c713e4d481bdbdcc9e71b15b5678e199db507152b4b606d291dbdd57876d45fadc0fa784d8e20c05b07fdfc481dab625ba20bcb445c9e31b88a67977e9f0b4e7eadb3af78c1c6963c462ab46128d6e63b39610748e983dc9e2028e15931953b9b716b8525877b87b0daff8847a3a757cf5431a26aab1af5115c2e4754f77040cd69517f3c300a1dbb694c36ab770f8f0b659922430f02b961333c779fe6f63159a7b2f90800a700ca18719cd5bf85072ec4d9c8950abe4615d7a30ed37a64fa29fcc322a143ed67066ca03a31b12d798d04749d64953b503a2b11883a7b9b42abb781528970552b3ee39dc16fe04d9e8eb002b6a22e0adc88a5ec7cf1785379f15fb812c71f6a44cb7b1e97ececbd71f59cf13b3b86b7db14cc776e659a8535ea5a4848740284f6dc809c66fddff081c16ab7e2e7ab492fa993c4e0ffe006c22bfb54598ce40c7113fc5b08c330c11e217a90dc93f73cafb5e29814f7e405e5c017cfbea85dd43bdbbd405daa8533fe53e8699e539acf7306a68262b9eea9412616e3a5fbb9758ca3909ed88dc3d96859f264191ed0038e040383d2c78c0feb54783b82e68903dc4d8a41d513215b0854edececd37f95ceb54811189efe308f7d9e451d803dd4234cce7f3ff9dccc7a0dd2536042f545f34120a6bce82c7407b753808491b6e16aeb0505553b6145507b079972ea7898dc426e9137cb4ddee4887eed6ec8260840bba5b8f107c62af939d1ac20b93b0ba1e0e9c0833096740da68af55268b9f4fe63f7a5529ea3039030f2e4507a955c867cd06bc8378e113cf46876c3c892770236d8658b0e325c0f4386525ceaa02af353d721e460a04994c33294183399e88e36b27e1ab1aa893fd0539aaec2079c9dd75e678a617f987062c730e66628f9b9944d8e3cf0328033f835c6f82b4bd7b979e0bc05afbba25ab84c9125ede8fe087b9279b906c7ba91836586538a50a37e14caefb8b126c2930073fada8b092e4d65d3f10efd95485fc40bb9c85b052095397db1169e1fe90788ccaa7f34f06203c8deebca77ce8c98a539714837a374b45de3eb81c8ff66a016720d253f64a1c876ca6","isRememberEnabled":true,"rememberDurationInDays":0,"staticryptSaltUniqueVariableName":"e88d60de850ea30852edf1411b255a9a"};
-
-            // you can edit these values to customize some of the behavior of StatiCrypt
-            const templateConfig = {
-                rememberExpirationKey: "staticrypt_expiration",
-                rememberPassphraseKey: "staticrypt_passphrase",
-                replaceHtmlCallback: null,
-                clearLocalStorageCallback: null,
-            };
-
-            // init the staticrypt engine
-            const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
-
-            // try to automatically decrypt on load if there is a saved password
-            window.onload = async function () {
-                const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
-
-                // if we didn't decrypt anything on load, show the password prompt. Otherwise the content has already been
-                // replaced, no need to do anything
-                if (!isSuccessful) {
-                    // hide loading screen
-                    document.getElementById("staticrypt_loading").classList.add("hidden");
-                    document.getElementById("staticrypt_content").classList.remove("hidden");
-                    document.getElementById("staticrypt-password").focus();
-
-                    // show the remember me checkbox
-                    if (isRememberEnabled) {
-                        document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-                    }
-                }
-            };
-
-            // toggle password visibility
-            const toggleIcon = document.querySelector(".staticrypt-toggle-password-visibility");
-            // these two icons are coming from FontAwesome
-            const imgSrcEyeClosed =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NDAgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTM4LjggNS4xQzI4LjQtMy4xIDEzLjMtMS4yIDUuMSA5LjJTLTEuMiAzNC43IDkuMiA0Mi45bDU5MiA0NjRjMTAuNCA4LjIgMjUuNSA2LjMgMzMuNy00LjFzNi4zLTI1LjUtNC4xLTMzLjdMNTI1LjYgMzg2LjdjMzkuNi00MC42IDY2LjQtODYuMSA3OS45LTExOC40YzMuMy03LjkgMy4zLTE2LjcgMC0yNC42Yy0xNC45LTM1LjctNDYuMi04Ny43LTkzLTEzMS4xQzQ2NS41IDY4LjggNDAwLjggMzIgMzIwIDMyYy02OC4yIDAtMTI1IDI2LjMtMTY5LjMgNjAuOEwzOC44IDUuMXpNMjIzLjEgMTQ5LjVDMjQ4LjYgMTI2LjIgMjgyLjcgMTEyIDMyMCAxMTJjNzkuNSAwIDE0NCA2NC41IDE0NCAxNDRjMCAyNC45LTYuMyA0OC4zLTE3LjQgNjguN0w0MDggMjk0LjVjOC40LTE5LjMgMTAuNi00MS40IDQuOC02My4zYy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM2MwIDEwLjItMi40IDE5LjgtNi42IDI4LjNsLTkwLjMtNzAuOHpNMzczIDM4OS45Yy0xNi40IDYuNS0zNC4zIDEwLjEtNTMgMTAuMWMtNzkuNSAwLTE0NC02NC41LTE0NC0xNDRjMC02LjkgLjUtMTMuNiAxLjQtMjAuMkw4My4xIDE2MS41QzYwLjMgMTkxLjIgNDQgMjIwLjggMzQuNSAyNDMuN2MtMy4zIDcuOS0zLjMgMTYuNyAwIDI0LjZjMTQuOSAzNS43IDQ2LjIgODcuNyA5MyAxMzEuMUMxNzQuNSA0NDMuMiAyMzkuMiA0ODAgMzIwIDQ4MGM0Ny44IDAgODkuOS0xMi45IDEyNi4yLTMyLjVMMzczIDM4OS45eiIvPjwvc3ZnPg==";
-            const imgSrcEyeOpened =
-                "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NzYgNTEyIj48IS0tIUZvbnQgQXdlc29tZSBGcmVlIDYuNS4yIGJ5IEBmb250YXdlc29tZSAtIGh0dHBzOi8vZm9udGF3ZXNvbWUuY29tIExpY2Vuc2UgLSBodHRwczovL2ZvbnRhd2Vzb21lLmNvbS9saWNlbnNlL2ZyZWUgQ29weXJpZ2h0IDIwMjQgRm9udGljb25zLCBJbmMuLS0+PHBhdGggZD0iTTI4OCAzMmMtODAuOCAwLTE0NS41IDM2LjgtMTkyLjYgODAuNkM0OC42IDE1NiAxNy4zIDIwOCAyLjUgMjQzLjdjLTMuMyA3LjktMy4zIDE2LjcgMCAyNC42QzE3LjMgMzA0IDQ4LjYgMzU2IDk1LjQgMzk5LjRDMTQyLjUgNDQzLjIgMjA3LjIgNDgwIDI4OCA0ODBzMTQ1LjUtMzYuOCAxOTIuNi04MC42YzQ2LjgtNDMuNSA3OC4xLTk1LjQgOTMtMTMxLjFjMy4zLTcuOSAzLjMtMTYuNyAwLTI0LjZjLTE0LjktMzUuNy00Ni4yLTg3LjctOTMtMTMxLjFDNDMzLjUgNjguOCAzNjguOCAzMiAyODggMzJ6TTE0NCAyNTZhMTQ0IDE0NCAwIDEgMSAyODggMCAxNDQgMTQ0IDAgMSAxIC0yODggMHptMTQ0LTY0YzAgMzUuMy0yOC43IDY0LTY0IDY0Yy03LjEgMC0xMy45LTEuMi0yMC4zLTMuM2MtNS41LTEuOC0xMS45IDEuNi0xMS43IDcuNGMuMyA2LjkgMS4zIDEzLjggMy4yIDIwLjdjMTMuNyA1MS4yIDY2LjQgODEuNiAxMTcuNiA2Ny45czgxLjYtNjYuNCA2Ny45LTExNy42Yy0xMS4xLTQxLjUtNDcuOC02OS40LTg4LjYtNzEuMWMtNS44LS4yLTkuMiA2LjEtNy40IDExLjdjMi4xIDYuNCAzLjMgMTMuMiAzLjMgMjAuM3oiLz48L3N2Zz4=";
-            toggleIcon.addEventListener("click", function () {
-                const passwordInput = document.getElementById("staticrypt-password");
-                if (passwordInput.type === "password") {
-                    passwordInput.type = "text";
-                    toggleIcon.src = imgSrcEyeOpened;
-                    toggleIcon.alt = templateToggleAltHide;
-                    toggleIcon.title = templateToggleAltHide;
-                } else {
-                    passwordInput.type = "password";
-                    toggleIcon.src = imgSrcEyeClosed;
-                    toggleIcon.alt = templateToggleAltShow;
-                    toggleIcon.title = templateToggleAltShow;
-                }
-            });
-
-            // handle password form submission
-            document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
-                e.preventDefault();
-
-                const password = document.getElementById("staticrypt-password").value,
-                    isRememberChecked = document.getElementById("staticrypt-remember").checked;
-
-                const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, isRememberChecked);
-
-                if (!isSuccessful) {
-                    alert(templateError);
-                }
-            });
-        </script>
-    </body>
-</html>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dokumen</title><style>
+:root{color-scheme:light;--bg:#eeeae2;--paper:#fffdf8;--ink:#292722;--muted:#777064;--line:#d9d1c2} :root.dark{color-scheme:dark;--bg:#17191b;--paper:#222528;--ink:#e9e4da;--muted:#aaa49a;--line:#42464a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:12px max(16px,calc((100vw - 850px)/2));font:14px system-ui;gap:12px}button{font:inherit;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}main{max-width:850px;margin:32px auto;padding:56px 72px;background:var(--paper);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #0000000b;font:var(--font,19px)/1.85 Georgia,serif;overflow-wrap:break-word}p{margin:0 0 1.2em}h1,h2,h3{line-height:1.3}hr{border:0;border-top:1px solid var(--line);margin:2em 0}#progress{position:fixed;top:0;left:0;height:3px;background:#a58a59;z-index:3;width:0} @media(max-width:600px){main{margin:0;border:0;border-radius:0;padding:28px 22px;box-shadow:none}header{padding:10px 12px}}@media print{header,#progress{display:none}main{margin:0;padding:0;border:0;box-shadow:none;background:white;color:black;max-width:none}body{background:white}}</style></head><body><div id="progress"></div><header><span>Mode baca</span><div><button id="smaller" aria-label="Perkecil teks">A−</button> <button id="larger" aria-label="Perbesar teks">A+</button> <button id="theme">Mode gelap</button></div></header><main><p>Dengung mesin AC kamar tamu berbaur halus dengan hembusan napas teratur dari dua dada berotot yang mengapit tubuh Novi. Di atas kasur berseprai abu-abu, Ustadzah Novi terbangun perlahan saat jarum pendek jam dinding menunjuk tepat di angka dua siang. Kelopak matanya berkedip pelan, menyesuaikan diri dengan temaram ruangan.</p>
+<p>Meski liang intimnya terasa hangat, kebas, dan rahimnya terasa masih penuh oleh genangan benih suami haramnya yang mengendap di dalam, tubuh Novi secara ajaib merasa luar biasa bugar. Ada gelombang energi berahi yang masih tersisa, membuat tiap inci sel tubuhnya meremang segar. Dengan gerakan yang teramat pelan agar tidak mengusik lelapnya Rahman dan Parjo, Novi menggeser lengan kekar sang mandor yang melingkari pinggangnya.</p>
+<p>Kaki mulusnya melangkah dingin menepuk keramik menuju kamar mandi utama. Begitu kucuran air dingin dari shower menyapu kulit mulusnya, terutama saat bulir-bulir air menyentuh kewanitaannya yang membengkak mekar, sebuah desahan halus yang amat nikmat terlepas bebas dari kerongkongannya.</p>
+<p>&quot;Ssshh... hhhaah... Ya Allah... nikmat banget...&quot; bisik Novi seraya merem-melek merasai kebas perih yang memanjakan batinnya.</p>
+<p>Usai membasuh diri, Novi melangkah ke lemari pakaian. Ia memilih mengenakan gamis rumahan berwarna hijau lumut yang longgar, rapi, dan sopan. Namun, ketika tangannya hendak meraih jilbab bersih dari tumpukan kain, pandangan matanya terhenti pada jilbab dusty pink yang tergeletak lecek di atas meja rias—jilbab sisa pertempuran pagi tadi yang penuh bercak sperma mengering, keringat, dan aroma peluh kuli.</p>
+<p>Jemari lentik Novi terulur, meraih kain lecek itu. Ia mendekatkannya ke wajah, lalu menarik napas dalam-dalam. Hhhnnnggg... Aroma kecut, amis, dan jantan yang amat pekat seketika menusuk rongga hidungnya. Senyuman binal yang teramat manis terbit di paras cantiknya. Tanpa ragu sedikit pun, Novi menyimpul jilbab beraroma peju itu di kepalanya dengan sangat rapi dan anggun.</p>
+<p>Dengan langkah lincah dan hati yang berbunga-bunga, sang ustadzah melangkah menuju dapur. Bersenandung kecil mengalunkan irama sholawat, jemari terampilnya memotong sayuran, menyiapkan bumbu, dan menyalakan kompor. Desis minyak panas dan harum tumisan ayam bumbu terasi seketika membumbung tinggi, merambat menelusuri lorong rumah hingga menembus pintu kamar tamu.</p>
+<p>Bau harum yang menyelurak membuat kuli berbadan kekar itu menggeliat dan membuka matanya. Rahman pun ikut terbangun, mengucek matanya yang lengket.</p>
+<p>&quot;Bau masakan ni, Man...&quot; gumam Parjo seraya menyeringai lebar. &quot;Ustadzah kita lagi masak kayanya.&quot;</p>
+<p>Tanpa repot-repot mencari celana, Rahman dan Parjo santai saja melangkah keluar dari kamar dalam kondisi telanjang bulat. Bagi kedua kuli itu, rumah mewah milik Ruri ini sudah sepenuhnya menjadi wilayah kekuasaan dan daerah jajahan mereka.</p>
+<p>Saat melangkah menembus sekat dapur, langkah kedua pria itu mendadak terhenti. Mata Parjo membelalak menatapi Novi dari ujung kaki sampai kepala tanpa berkedip sedikit pun.</p>
+<p>&quot;Buset, Man... lihat tuh,&quot; celetuk Parjo terkekeh binal seraya menyiku lengan Rahman. &quot;Ayu dan anggun banget bini haram kita kalau lagi berbusana lengkap begini. Bener-bener kayak ustadzah panutan warga.&quot;</p>
+<p>Novi menoleh seraya mematikan kompor. Paras cantiknya terbingkai rapi oleh jilbab dusty pink, memancarkan aura keibuan dan kesucian yang begitu teduh. Novi tersenyum manis menatap dua pria telanjang yang berdiri santai di dapur rumahnya.</p>
+<p>&quot;Eh, Abi-Abi sudah bangun?&quot; sapa Novi lembut dengan suara merdu mendayu-dayu, matanya berbinar bahagia.</p>
+<p>Rahman tidak membuang waktu. Dengan santai, sang mandor melangkah tegap mendekat lalu merangkul pinggul gamis hijau lumut Novi dari belakang. Rahman menempelkan kontol panjangnya yang mengacung kaku tepat di belahan bokong Novi di balik kain longgar tersebut.</p>
+<p>&quot;Mmmph... Abi Rahman, geli ih...&quot; bisik Novi seraya menggeliat manja, membiarkan punggungnya bersandar pasrah di dada bidang Rahman yang hangat.</p>
+<p>Rahman mengelus lembut perut Novi di balik gamisnya, memuji paras anggun istrinya. &quot;Aduh... cantiknya Istri Muda Abi ini. Bikin adem banget liatnya.&quot;</p>
+<p>Novi tersipu, memiringkan kepala menatap Rahman. &quot;Beneran cantik, Abi?&quot;</p>
+<p>&quot;Cantik banget, Sayang...&quot; bisik Rahman mesra, lalu menyeringai binal di leher Novi. &quot;Tapi jujur ya,... walau pakai baju gini, keliatan cantik banget, Ustadzah tuh kelihatan jauh lebih seksi dan menggoda kalau cuma pakai jilbab doang tanpa baju.&quot;</p>
+<p>Parjo yang menyusul di samping kompor ikut terkekeh binal. Matanya meneliti tubuh berbusana rapi itu dari atas sampai bawah. &quot;Bener kata Mandor ustadzah. Lebih menggoda kalo gak pakai baju. Lagian kenapa rapi begini ustadzah, padahal nanti kami entot lagi juga?&quot;</p>
+<p>Novi tertawa renyah, menggoyangkan bahunya manja dalam dekapan Rahman seraya melirik Parjo menggoda. &quot;Ihh... Abi-Abi ini mah gitu! Novi pakai baju soalnya sebentar lagi mau salat Dzuhur, Abi... Nanti kalau Novi telanjang, malah digagahi lagi sama Abi berdua sampai lemas, terus nggak jadi salat!...&quot;</p>
+<p>Mendengar kata 'salat' meluncur dari bibir binal sang ustadzah, otak Parjo seketika berputar liar. Bayangan janji dan percakapan gila mereka soal nikmatnya menyetubuhi wanita muslimah saat sedang sujud seketika bergejolak hebat di dadanya. Lidah Parjo bergerak membasahi bibirnya yang kering, namun ia menahan diri dan menyeringai nakal seraya menunggu momen yang paling tepat.</p>
+<p>&quot;Ih, udah ah! Ayo makan dulu. Makanan sudah siap semua nih,&quot; ajak Novi seraya melepaskan diri dari dekapan Rahman dengan mengedipkan matanya manis.</p>
+<p>Ketiganya melangkah bersama menuju meja makan kayu jati milik Ruri. Rahman dan Parjo duduk santai tanpa selembar benang pun di atas kursi empuk, memamerkan kejantanan mereka yang terkulai tebal, sementara Novi berputar telaten menyendokkan nasi hangat, tumisan ayam, dan sambal ke piring kedua kulinya.</p>
+<p>&quot;Ayo, Abi Rahman... Abi Parjo... dimakan yang banyak ya,&quot; tutur Novi lembut seraya menangkupkan kedua tangannya di meja, menatap kedua pria itu dengan binar mata sarat kasih sayang.</p>
+<p>&quot;Wah, mantap bener masakan bini haram kita,&quot; puji Parjo seraya menyuap nasi penuh ke mulutnya. &quot;Ni ustadzah gak mau nyuapin kita lagi nih?&quot;</p>
+<p>&quot;Enggak mau, abi berdua jahil, nanti malah di entot lagi.&quot;</p>
+<p>&quot;Hehehe...&quot; parjo terkekeh.</p>
+<p>Di meja makan milik suami sahnya itu, suasana berubah hangat dan santai. Suasana makan siang dipenuhi gelak tawa dan bersenda gurau yang riang. Parjo yang sedang mengunyah tiba-tiba menunjuk jilbab dusty pink di kepala Novi dengan ujung sendoknya. Matanya membelalak heran bercampur geli.</p>
+<p>&quot;Eh, bentar deh, Ustadzah...&quot; potong Parjo terkekeh heran. &quot;Abi baru sadar... itu jilbab yang kamu pakai kan jilbab pink yang tadi pagi kita pakai buat ngelap kontol kan? Kok malah kamu pakai lagi? Nggak bau amis peju apa?&quot;</p>
+<p>Rahman ikut terkekeh, menatap lipatan kain di kepala Novi. &quot;Iya lho, Jo. Tadi kan jilbab itu lecek banget habis kita buat ngelap peju kental berdua. Kok malah dipakai lagi?&quot;</p>
+<p>Novi memegang ujung jilbab dusty pink-nya, meraba kain halus itu dengan senyuman yang teramat manis, binal, dan sarat akan kasmaran. Pipi cantiknya merona merah hangat.</p>
+<p>&quot;Ihh... Abi Parjo sama Abi Rahman kok nanya gitu sih?&quot; sahut Novi mendayu-dayu, menyandarkan dagunya di atas belahan tangannya di meja. &quot;Novi sengaja... Soalnya Novi suka sama baunya, Abi... Bau amis peju kental Abi berdua bercampur keringat... hhh, wangi banget di hidung Novi! Bikin dada Novi berdesir hangat dan makin sayang sama kalian...&quot;</p>
+<p>Parjo dan Rahman terbahak puas mendengarkan pengakuan romantis nan binal sang ustadzah.</p>
+<p>&quot;ANJING! Bener-bener gila bini muda kita ini, Man!&quot; seru Parjo terbahak-bahak sampai menepuk meja jati Ruri. &quot;Jilbab bekas lap sperma malah dibilang wangi! Hahaha!&quot;</p>
+<p>&quot;Hahaha! Luar biasa bener baktimu ya, Ustadzah,&quot; gelak Rahman menyiramkan tawa. &quot;Pantas aja masakanmu enak banget, wong masak sambil hirup bau peju!&quot;</p>
+<p>&quot;Tapi Abi Rahman sama Abi Parjo seneng gak liat Novi pakai jilbab bekas peju kalian?&quot;</p>
+<p>&quot;Seneng banget, berasa dipuja sama ustadzah jadinya,&quot; ucap Parjo.</p>
+<p>Novi tersenyum mendengar jawaban Parjo. &quot;Ngomong-ngomong masakan Novi enak gak?!&quot;</p>
+<p>&quot;Enak banget, Sayang! Juara satu deh pokoknya!&quot; sahut Parjo seraya menyendokkan nasi penuh ke mulutnya sampai butiran nasi menempel konyol di kumis tebalnya.</p>
+<p>Novi yang melihat butiran nasi di atas bibir Parjo seketika tertawa renyah. &quot;Aduh... Abi Parjo! Lihat tuh kumisnya ada nasinya! Hahaha! Kayak bocah aja!&quot;</p>
+<p>Parjo mencoba menjilat kumisnya tapi malah salah sasaran. &quot;Mana? Di sini ya?&quot;</p>
+<p>&quot;Bukan di situ, Abi! Di kirian dikit! Aduh... Hahaha! Abi Parjo lucu banget sih!&quot; Novi tertawa sampai memegang perutnya, lalu jemari lentiknya terulur mengusap butiran nasi di kumis Parjo secara lembut.</p>
+<p>Rahman ikut tertawa terbahak-bahak. &quot;Hahaha! Makanya Jo, makan tuh pakai mata! Masa nasi nyangkut di kumis nggak berasa!&quot;</p>
+<p>&quot;Haha, saking enaknya ni masakan lonte!&quot; balas Parjo cengengesan tanpa dosa.</p>
+<p>Mereka bertiga tertawa riang bersama-sama, merasakan kehangatan dan kebahagiaan kasmaran yang membuncah seolah mereka adalah pasangan rumah tangga yang paling harmonis. Setelah memastikan kedua pejantannya makan dengan lahap, Novi menyapu bibirnya dengan serbet dan bangkit berdiri.</p>
+<p>&quot;Mmm... Abi Rahman, Abi Parjo... Novi naik ke kamar atas sebentar ya, mau salat Dzuhur dulu,&quot; pamit Novi lembut seraya mengelus pundak kedua kulinya.</p>
+<p>&quot;Iya, Sayang... silakan. Jangan lama-lama ya,&quot; sahut Rahman tersenyum santai.</p>
+<p>Begitu langkah kaki Novi terdengar menaiki anak tangga kayu menuju lantai dua, Parjo seketika memajukan tubuh telanjang bulatnya ke arah Rahman. Matanya berkilat-kilat binal.</p>
+<p>&quot;Man!&quot; bisik Parjo setengah tertahan. &quot;Ini waktunya, Man! Gue mau eksekusi fantasi gue yang tadi! Gue mau entot Ustadzah pas dia lagi salat!&quot;</p>
+<p>Rahman tersentak, mengernyitkan dahi seraya membisik pelan. &quot;Gila lo, Jo! Mau sekarang? Gak takut kualat lo, Anjing!!&quot;</p>
+<p>Parjo terkekeh meremehkan. &quot;Halah! Kualat matamu! Dari kemarin juga kita udah numpuk dosa sama bini orang! Lagian gue kan non-muslim, Man, gak ada urusan sama kualat! Ayolah! Kapan lagi bisa jebol memek ustadzah pas lagi sujud di sajadah?!&quot;</p>
+<p>Rahman menelan ludah, melihat keteguhan binal Parjo. Namun saat membayangkan sang ustadzah tunduk tak berdaya di atas sajadah, insting dominan sang mandor seketika menyala membakar rasa ragunya. &quot;Ya udah... ayo jalan. Biar gue yang atur timing-nya, lo yang eksekusi!&quot;</p>
+<p>Kedua pria telanjang bulat itu menaiki anak tangga menuju lantai dua. Suasana lantai atas begitu sunyi. Setelah sampai di atas, Parjo mendadak menghentikan langkahnya, kebingungan menatap dua pintu kayu yang tertutup rapat.</p>
+<p>&quot;Lah, Man... kamar utamanya yang mana nih? Kamar kiri apa kamar kanan?&quot; tanya Parjo berbisik heran.</p>
+<p>Rahman menempelkan jidatnya ke bahu Parjo, mendengus pelan. &quot;Gak tau juga gua, kalo dari denahnya si yang ini kamarnya!&quot;</p>
+<p>&quot;Yakin lo?&quot; pangkas Parjo.</p>
+<p>&quot;Iyee! Ayo gass!&quot; bisik Rahman mantap.</p>
+<p>Parjo mendorong gagang pintu kamar utama yang tidak terkunci itu secara teramat perlahan. Kreeek...</p>
+<p>Pintu terbuka sedikit. Di dalam kamar yang semerbak wangi melati itu, tampak Ustadzah Novi sedang berdiri di tengah kamar, khusyuk di atas sajadah bulu berwarna hijau, membelakangi pintu. Mukena putih bersih menutupi seluruh tubuhnya dari kepala hingga melambai ke lantai.</p>
+<p>Melihat itu, Parjo makin bergairah dan ingin langsung menerjang maju, namun Rahman dengan sigap menahan bahu kekar Parjo.</p>
+<p>&quot;Ssshh... tahan dulu, Goblok!&quot; bisik Rahman sangat pelan di telinga Parjo. &quot;Jangan sekarang! Tunggu posisi yang pas! Nanti gua kode lo, baru lo hajar!&quot;</p>
+<p>Kedua kuli itu merangkak mengendap-endap memasuki kamar, mendekati posisi belakang sajadah Novi tanpa mengeluarkan suara sedikit pun. Novi yang sedang menuntaskan rakaat keempat dalam salat Dzuhurnya sama sekali tidak menyadari keberadaan dua pria telanjang di belakangnya.</p>
+<p>&quot;Allahu Akbar...&quot; gumam Novi halus seraya membungkukkan tubuhnya dalam posisi rukuk terakhir.</p>
+<p>Rahman menepuk paha Parjo pelan, memberi kode. Parjo menyeringai beringas, melangkah dan merenggangkan kedua kakinya, bersiap di posisi tepat di belakang bokong Novi.</p>
+<p>Saat Novi bangkit dari iktidal lalu perlahan merendahkan tubuhnya merayap turun melipat lutut, bersiap merebahkan dahi dan kedua telapak tangannya ke atas kain sajadah dalam sujud penutup menjelang tahiyat akhir—</p>
+<p>Srettt! Ssshh!</p>
+<p>Tanpa buang waktu lagi, Parjo menerjang maju! Tangan kasarnya yang kapalan langsung mencengkeram erat kedua pinggul Novi. Dengan satu tarikan kencang, Parjo memelorotkan celana sarung mukena Novi ke bawah tumit, lalu menyibak kain gamis hijau lumutnya tinggi-tinggi hingga menyingkap belahan bokong putih mulusnya yang menganga polos ke udara.</p>
+<p>Karena Novi memang belum sempat mengenakan celana dalam usai mandi tadi, celah kewanitaannya yang bengkak mekar dan basah terendam pelumas alami terekspos tanpa penghalang sedikit pun.</p>
+<p>&quot;YA ALLAH! LAA ILAAHA...!&quot; jerit Novi tersentak kaget bukan main. Tubuh sujudnya terguncang hebat, napasnya tercekat panik saat merasakan kain penutupnya disingkap paksa di atas sajadah. Otak religiusnya sempat membeku dilanda disorientasi dan rasa bersalah yang menusuk. Namun, saat kepalanya menoleh ke belakang dan pandangan matanya membentur paras kasar Parjo yang menyeringai liar beraroma peluh jantan, pertahanan moralnya seketika luluh lantak. Gelombang berahi terlarang lekas melenyapkan ketakutannya, mengubah kepanikan itu menjadi desah teguran yang teramat manja.</p>
+<p>&quot;A-Abi Parjo?! Ihh... Abi ngapain sih!&quot;</p>
+<p>&quot;Lagi mau ngentotin ustadzah,&quot; jawab Parjo.</p>
+<p>&quot;Tapi... Novi kan lagi salat, Abi...&quot; rengek Novi pelan, memanyunkan bibirnya.</p>
+<p>&quot;Kan kata ustadzah boleh ngentotin ustadzah walau ustadzah lagi salat.&quot;</p>
+<p>&quot;Iyaa... tapi Novi perlu persiapan dulu, bukan tiba-tiba gini abi.&quot;</p>
+<p>&quot;Ahhh kelamaaan, imajinasi liar abi udah di ubun-ubun.&quot;</p>
+<p>&quot;Aahhh tapi ngagetin tau, mana salat Novi hampir selesai tadi, jadi ngulang ni nanti.&quot;</p>
+<p>Parjo menyeringai tidak peduli. Kedua tangannya meremas ketat belahan bokong putih mulus Novi yang terangkat tinggi. Ia memajukan panggulnya, mengarahkan kepala kontol hitam berkulupnya tepat di bibir intim Novi yang menganga merah.</p>
+<p>Jleeeebbb... jeesssshh!</p>
+<p>&quot;Mmmphhh... A-AHHHH! Abii...!&quot; jerit Novi tersentak hebat, rintihannya tertahan di atas kain sajadah.</p>
+<p>Dalam satu hunjaman bertenaga penuh, batang tebal Parjo melesak masuk tanpa hambatan, merenggangkan liang intim Novi hingga mentok menabrak mulut rahimnya. Pelafalan ayat suci yang tadinya bergema di kerongkongan sang ustadzah seketika lebur tanpa sisa, berganti menjadi desahan-desahan nikmat yang membuncah memenuhi kamar.</p>
+<p>&quot;Ahh... ahh... Uugh! Abi Parjo... hhh... nakal bangeeet...&quot; bisik Novi merintih nikmat di sela-sela posisi sujudnya. Jemari lentiknya meremas ketat pinggiran sajadah bulu hijau. &quot;Orang lagi salat... malah nekat dijebol begini... AHH! Ssshh... nancap banget, Abi...&quot;</p>
+<p>Parjo mulai menggerakkan panggulnya maju-mundur secara perlahan, mengulek liang intim Novi dengan tempo yang dalam dan rapat. Srrrt... ceplok... ceplok...</p>
+<p>&quot;Hhaah... Hhaah...&quot; desahan Novi makin keras dan liar. &quot;Ahh! Ahh! Abi Parjo... ssshh... enak...!&quot;</p>
+<p>Novi yang panggulnya terus terguncang hebat oleh dorongan Parjo mengingat kesepakatan gila mereka di kamar tamu sebelumnya.</p>
+<p>&quot;Hahaha tadi sok marah, sekarang malah keenakan.&quot;</p>
+<p>&quot;Ahh abi mah.&quot;</p>
+<p>Plok... plokk... &quot;Anjing nafsu banget gua liat lo sujud pakai mukena gini ustadzah.&quot;</p>
+<p>&quot;Mmmm iyaa... ahhh.&quot;</p>
+<p>&quot;Udah gak marah lagi kan abi entot ustadzah?&quot;</p>
+<p>&quot;Iyaahh, terusin aja abi, tapi Abi ingat kan... hhh... kalo abi udah ganggu salat Novi... Syaratnya masih inget kan?&quot;</p>
+<p>Mendengar ingatan syarat tersebut, Parjo menyeringai beringas. &quot;Hahaha ingat ustadzah, TENANG AJA, GUA BAKAL BIKIN USTADZAH BINAL KAYA LO KELUAR SAMPEI PUAS!&quot;</p>
+<p>Hentakan panggul Parjo seketika berubah menjadi sangat brutal, cepat, dan tanpa ampun. Plok-plok-plok-plok!</p>
+<p>Suara benturan paha hitam kuli beradu dengan belahan bokong putih Novi bergema riuh di kamar utama, berpadu dengan desis pelumas becek yang meluap dari liang intimnya. Parjo mencengkeram bagian atas mukena putih di kepala Novi, memilin dan menariknya kasar ke belakang hingga leher jenjang sang ustadzah menengadah pasrah di tengah posisi sujudnya.</p>
+<p>&quot;AAAHHH! YA ALLAH! ABI PARJO... DALEM BANGEEET! AHHH! ABI... NOVI MAU KELUAR! AHHH!&quot;</p>
+<p>Hujaman bertenaga kuli itu merojok rahim sang ustadzah tanpa menyisakan ruang. Dinding intim Novi menjepit kencang, memerah dan berdenyut kaku. Parjo makin kesetanan menampar bokong semok Novi, PLAK! PLAK! membuat daging padat itu bergetar hebat di udara.</p>
+<p>&quot;A-AHHH! ABI PARJO! AMPUUN... RAHIM NOVI DIKOCOK HABIS! AHHH! ENAK BANGEEET!&quot;</p>
+<p>Deretan benjolan dan gesekan kulit berkulup tebal milik Parjo mengocok pusat saraf rahimnya tanpa ampun. Gesekan daging rapat di posisi nungging sujud itu menciptakan sengatan eksitasi terlarang yang melumpuhkan akal sehat sang ustadzah. Hanya dalam belasan hentakan brutal—</p>
+<p>&quot;NOVI KELUAARRR ABI! AAAAAHHHH!&quot;</p>
+<p>Orgasme menghantam Novi dengan dahsyat tepat di atas sajadah miliknya. Seluruh dinding vaginanya mengempot kencang memeras dan memijat batang Parjo dalam kejang kenikmatan yang tiada tara. Pelumas intimnya menyembur deras dari celah paha.</p>
+<p>Namun, Parjo yang staminanya tak terbatas sama sekali tidak memberi jeda sedikit pun! Demi menuruti syarat Novi, Parjo terus menancap gas, menghantamkan batangnya menembus rahim Novi secara bertubi-tubi dengan tempo yang kian makin kencang, makin dalam, dan makin gila.</p>
+<p>Plok-plok-plok-plok-plok!</p>
+<p>&quot;AAAH! AMPUN ABI! JANGAN DIHAJAR TERUS... AHH! ... AHHH! YA ALLAH... ENAK BANGEEET! AHHH!&quot;</p>
+<p>Rahman yang berdiri bersandar di samping lemari pakaian menonton adegan penundukan itu seraya melontarkan cemoohan dan hinaan merendahkan kesucian sang ustadzah. &quot;Hahaha! Lihat tuh, Ustadzah panutan warga... Mukenanya terpasang rapi di kepala, tapi pantatnya ngangkat tinggi dipenuhi kontol kuli! Sajadahnya sampai basah kena lendir becek memeknya sendiri! Gila lo, Jo, bikin bini orang menjerit-jerit di tempat ibadahnya sendiri!&quot;</p>
+<p>Parjo tertawa berderai seraya terus menggenjot kencang. &quot;Hahaha! Memek kelas satu ini emang paling gurih kalau dihantam pas lagi ibadah, Man! Jepitannya makin kuatt!&quot;</p>
+<p>&quot;ABI... AMPUN... NOVI MAU KELUAR LAGI! AHHH! YA ALLAH... NOVI KELUAARRR!&quot;</p>
+<p>Hinaan Rahman yang kotor berpadu gempuran tiada henti dari Parjo memicu gelombang orgasme kedua yang jauh lebih dahsyat. Perut bawah Novi berdenyut kencang, tubuh Ustadzah Novi kejang hebat di atas sajadah, matanya mendelik memutih, dan jeritan kenikmatan puncaknya melengking tinggi menggetarkan ruangan.</p>
+<p>Luapan cairan pelumas intim melimpah ruah, meleleh dari celah paha Novi dan menetes deras membasahi permukaan kain sajadah hijau tersebut. Parjo yang belum menunjukkan tanda-tanda ejakulasi meredakan kecepatan hentakannya setelah merasakan kejang tubuh Novi mulai melunak lemas.</p>
+<p>Plop!</p>
+<p>Parjo menarik batangnya mundur dari liang intim Novi, memperdengarkan bunyi hisapan basah yang nyaring. Parjo mengusap peluh di dahinya, lalu terkekeh puas menatap karya penundukan di depannya.</p>
+<p>&quot;Gila... Puas banget gue! Fantasi paling liar dalam hidup gue akhirnya bisa jadi nyata! Ustadzah Novi memang pemuas paling juara!&quot; puji Parjo terbahak-bahak bangga.</p>
+<p>*</p>
+<p>Novi masih terkapar. Wajahnya terbenam di permukaan sajadah. Napasnya putus-putus, memburu sisa-sisa oksigen di kamar yang pengap oleh aroma mesum dan keringat.</p>
+<p>&quot;Abi Parjo ihh jahatt......&quot; rintihnya pelan.</p>
+<p>&quot;Apa, Ustadzah?&quot; Parjo terkekeh, mengusap keringat di dadanya.</p>
+<p>Novi menggerakkan sikunya yang gemetar, mencoba duduk meski pinggangnya terasa copot. &quot;Abi Parjo jahat banget ih!&quot;</p>
+<p>&quot;Jahat gimana?&quot;</p>
+<p>&quot;Orang lagi fokus sujud main jebol aja dari belakang... kaget tahu, Abi!&quot; Novi mengerucutkan bibirnya, menoleh ke arah Parjo dengan tatapan merajuk yang binal. Pipinya masih merah padam.</p>
+<p>Parjo tertawa berderai, menoleh ke arah Rahman yang juga sedang mengatur napas. &quot;Lah, kan penagihan janji, Ustadzah! Lagian Ustadzah nunggingnya menggoda banget di atas sajadah, mana tahan non muslim kayak Abi liat begitu!&quot;</p>
+<p>&quot;iya novi si emang janji, tapi ya perlu persiapin diri dulu abi....&quot; Novi mengusap sisa keringat di leher jenjangnya. &quot;Lihat nih, sajadahnya jadi basah. terus Novi harus mandi wajib lagi, kan? Padahal baru aja mandi.&quot;</p>
+<p>Parjo bangkit dari posisinya, mendekati Novi. &quot;Ya udah, mandi bareng yuk? Sama Rahman juga. Biar Abi gosokin belakangnya.&quot;</p>
+<p>&quot;Ih, enggak mau!&quot; Novi langsung menyilangkan tangan di dada.</p>
+<p>&quot;Kenapa? Takut sabunnya abis?&quot; goda Rahman.</p>
+<p>&quot;Bukan! Kalau Abi berdua ikut masuk, yang ada bukan mandi, tapi novi malah digempur lagi!&quot; Novi mendelik manja. &quot;Nanti shalat Dzuhur Novi kelewat...&quot;</p>
+<p>&quot;hehehe itu sih pasti&quot;</p>
+<p>Novi kemudian berdiri dengan sisa tenaga yang ada. Mukena putihnya yang sudah berantakan meluncur turun ke lantai, menyisakan gamis hijau lumut yang melekat di tubuh tanpa pakaian dalam. Ia melangkah hendak ke kamar mandi, tapi melihat para pria yang menatapnya dengan kontol yang mengacung tegak, Novi membelokkan langkah mendekati tepi ranjang tempat kedua pria itu duduk.</p>
+<p>Perlahan, Novi menurunkan tubuhnya. Ia berlutut di lantai yang dingin, tepat di depan paha Parjo dan Rahman. Matanya mendongak, menatap kedua pria itu dengan kepasrahan mutlak. Jemari lentiknya meraih dua batang raksasa yang masih berdenyut sisa pertempuran tadi.</p>
+<p>Cup. Cup.</p>
+<p>Novi mendaratkan kecupan hangat di masing-masing kepala kontol mereka. &quot;Abi-Abi sayang... Sabar sebentar ya,&quot; bisiknya mesra, suaranya serak menggoda. &quot;Novi mandi sama shalat dulu. Habis shalat... memek Ustadzah pasrah deh disiksa lagi sepuasnya.&quot;</p>
+<p>Kedua batang itu berdenyut kaku di genggamannya, seolah mengangguk setuju atas janji suci tersebut.</p>
+<p>&quot;Ihh dia ngangguk-ngangguk, kontol pintar, muachh,&quot; Novi bangkit berdiri.</p>
+<p>*</p>
+<p>Sepuluh menit berlalu. Pintu kamar mandi terbuka, menyebarkan aroma sabun mawar yang segar. Novi keluar dengan balutan gamis hijau yang rapi, wajahnya tampak bersih dan bercahaya. Tangannya lantas meraih kembali jilbab dusty pink kotor dari meja rias—kain penuh aroma peju yang sengaja ia kenakan lagi karena rindu akan aroma maskulin kedua kulinya.</p>
+<p>&quot;Duh, segar banget Ustadzah lonte habis mandi wajib,&quot; puji Parjo dari atas kasur.</p>
+<p>&quot;Sshht... jangan digoda dulu, Abi. Novi mau shalat,&quot; desisnya lembut seraya menyimpul jilbab lecek itu di kepalanya lalu menghampiri cermin.</p>
+<p>Saat Novi hendak meraih mukena untuk melapisi kepalanya kembali, Parjo tiba-tiba bertanya, &quot;Ustadzah... mau tanya dong.&quot;</p>
+<p>Novi menoleh, kembali ke mode penceramah. &quot;Tanya apa, Abi?&quot;</p>
+<p>&quot;Kalau cuma ngulum kontol doang, ustadzah perlu mandi wajib lagi nggak?&quot;</p>
+<p>Novi menjawab dengan nada polos, &quot;Nggak perlu mandi wajib, Abi..., cuma membatalkan wudhu aja.&quot;</p>
+<p>Mendengar itu, Parjo langsung berdiri. Ia melangkah cepat dan menodongkan batangnya tepat di depan bibir Novi yang baru saja dipulas lipstik tipis. &quot;Kalau gitu, sebelum shalat, kulum dulu kontol Abi dong ustadzah sayang! Abi nggak tahan lihat muka suci kamu habis mandi.&quot;</p>
+<p>Novi terpanjat, mundur selangkah. &quot;Ihh Abi, nggak mau! Novi udah wudhu, ribet kalau ke kamar mandi lagi buat wudhu!&quot;</p>
+<p>&quot;Yahhh... udah tegang banget ni ustadzah sayang,&quot; rengek Parjo, mukanya dibuat melas seperti anak kecil yang minta jatah permen. &quot;Ayolah kulum bentar. Nanti wudhunya nggak usah ke kamar mandi.&quot;</p>
+<p>Novi mengernyit bingung. &quot;Maksudnya gimana, Abi?&quot;</p>
+<p>Parjo menyeringai semangat. &quot;Wudhunya pakai peju Abi aja... Kan Ustadzah sendiri yang bilang kalau sperma itu benda suci! Sama-sama suci kan kayak debu tayammum? Jadi sah dong buat wudhu?&quot;</p>
+<p>Novi terdiam sejenak, lalu tawanya pecah. &quot;Owalahh... itu toh maksudnya. Hmmm, mulai pinter deh Abi. Sok-sokan kontolnya kenceng gara-gara liat muka Novi, padahal kenceng gara-gara bayangin Novi wudhu pakai peju Abi to?&quot;</p>
+<p>Parjo terkekeh, terus merayu dengan wajah memelas. Novi menatap wajah Parjo lebih dalam. Iman di dadanya seolah mencair melihat betapa kreatifnya para &quot;Abi&quot; ini dalam menodai dirinya.</p>
+<p>&quot;Hmm... Abi Parjo kayanya udah pinter nih mainin kelemahan istrinya,&quot; gumam Novi sambil tersenyum binal. &quot;Jadinya Novi nggak bisa nolak deh nih...&quot;</p>
+<p>&quot;Berarti boleh nih ya?&quot; mata Parjo berbinar.</p>
+<p>&quot;Hmmm iya Abi Parjo sayang... sini kontolnya biar Novi peres pejunya. Keluarin yang banyak ya...&quot;</p>
+<p>*</p>
+<p>Rahman ikut merapat ke sisi kanan Novi, memamerkan batangnya yang berurat tebal berhias gerigi tasbih. Melihat sang mandor berbadan kekar ikut mendekat, mata sayu Ustadzah Novi mendadak berbinar-binar bahagia. Bibir merekahnya yang basah mengulas senyuman merajuk yang teramat manja.</p>
+<p>&quot;Ihh... Abi Rahman ikut merapat juga?&quot; rengek Novi dengan suara mendayu sensual yang bergetar gatal, seraya mengusapkan pipi mulusnya ke paha berotot sang mandor. &quot;Ternyata bukan cuma Abi Parjo aja yang mau nyumbangin peju jantannya... Abi Rahman juga mau kasih air wudhu peju suci buat Ustadzah binalnya ini...?&quot;</p>
+<p>Rahman menyeringai tipis seraya mencubit gemas dagu mulus sang ustadzah. &quot;Jelas dong, Sayang. Biar air wudhu pejummu melimpah ruah dari dua kontol sekaligus.&quot;</p>
+<p>Novi tersenyum manis nan binal, kepalanya merem-melek menikmati usapan kasar Rahman. Tanpa membuang waktu lagi, sang ustadzah langsung memulai perjamuan lisan dengan bersemangat. Kedua tangan lentiknya melingkar ketat memegang pangkal batang Parjo dan Rahman sekaligus. Ia memompa kedua senjata raksasa itu secara perlahan, lalu mendekatkan wajah cantiknya untuk mendaratkan ciuman-ciuman hangat nan basah—berpindah dari leher berurat Parjo hingga ke puncaknya yang berkulup tebal.</p>
+<p>Muach! Muach! Slrrrp!</p>
+<p>Lidah merah basahnya beraksi lincah, menjilati sekeliling kepala kontol Parjo lalu melahapnya dalam-dalam hingga terdengar hisapan becek yang nyaring.</p>
+<p>Slruuuuurrrph! Chok... chok...</p>
+<p>&quot;enak banget ustadzahh ... uhhh terus&quot;</p>
+<p>&quot;Mmmph...iyaa Abi... ... Mmhh, keluarin aja pejunya yang banyak ya... jangan pelit. Nanti wudhu Ustadzah nggak sah lho kalau Abinya pelit... tumpahin semua lahar kentalnya ya, Abi sayang...&quot;</p>
+<p>Parjo terkekeh rendah seraya mengacak lembut dan meremas rambut hitam Novi. &quot;Gatel banget mulut Ustadzah kita nih, Man...&quot;</p>
+<p>Rahman menimpali singkat seraya mendongak menikmati elusan tangan Novi. &quot;Kocok terus pakai mulut binalmu, ustadzah sayang.&quot;</p>
+<p>Respons dari kedua kulinya membuat gairah binal di dada Novi kian membara. Novi meningkatkan aksi kulumannya menjadi jauh lebih keras, beringas, dan agresif. Chok... chok... slurrrp... plop!</p>
+<p>Suara decapan basah dan buas mengudara nyaring memenuhi ruangan. Kepala kontol Parjo ditarik-ulur dalam rongga mulutnya yang hangat, sementara tangannya mengocok batang berotot Rahman tanpa ampun. Namun, karena dua batang kuli itu teramat masif, tebal, dan padat, rahang cantik sang ustadzah perlahan mulai terasa pegal, kebas, dan linu.</p>
+<p>Novi menghentikan isapannya sejenak. Dengan napas terengah-engah dan peluh tipis membasahi dahinya, jemari lentiknya tetap memegang kedua batang hangat itu seraya memompanya naik-turun dengan gerakan gemulai.</p>
+<p>&quot;Aduh... Abi... rahang Ustadzah udah pegel nih...&quot; keluh Novi merajuk manja, menatap kedua pejantannya dengan mata berkaca-kaca sayu yang teramat menggoda. &quot;Masa dari tadi dikocok sama dikulum belum keluar-keluar juga sih pejunya? Ayo dong Abi-Abi sayang... tumpahin pejunya sekarang... kasihan mulut cantik Ustadzah udah pegel...&quot;</p>
+<p>Parjo terkekeh menggoda seraya mencubit lembut pipi merona Novi. &quot;Biarin pegel,... biar mulut suci Ustadzah terbiasa nampung kontol gede kita.&quot;</p>
+<p>Rahman menyeringai binal seraya mengelus leher jenjang Novi. &quot;Sabar dong Cantik, peju kuli itu kental dan melimpah, memang butuh perjuangan berat buat memerahnya. Ayo hisap lagi.&quot;</p>
+<p>Mendengar itu Novi kembali membenamkan wajah cantiknya, melahap kedua kejantanan itu secara bergantian dengan irama yang jauh lebih liar dan beringas.</p>
+<p>Chok-chok-chok! Slruuurrrph!</p>
+<p>Namun, meski beberapa menit telah berlalu dalam kuluman buas dan decapan basah, kedua batang raksasa itu masih menegang kaku dan keras bagai batu tanpa tanda-tanda ejakulasi. Novi melepaskan kulumannya lagi, lalu merajuk makin manja seraya menggoyangkan bahu polosnya di bawah paha mereka.</p>
+<p>&quot;Ihh... Abi-Abi kok jahat banget sih... pejunya kok nggak keluar-keluar dari tadi?&quot; rengek Novi makin mendayu dan pasrah, matanya berkilat gatal. &quot;Ustadzah udah pengen dapet air wudhu peju kental Abi... Tolong tumpahin sekarang dong Abi sayang... Please... kasih Ustadzah hadiah pejunya...&quot;</p>
+<p>Parjo mendesah kasar, dadanya naik-turun memburu merasakan kenikmatan siksaan lisan sang ustadzah. &quot;Ahh... sebentar lagi keluar, Ustadzah... dikit lagi nih!&quot;</p>
+<p>&quot;Iya, ustadzah... tahan bentar lagi, dikit lagi tumpah,&quot; sahut Rahman seraya memejamkan mata meram-melek, menggeletuk nikmat menerima pijatan jemari lentik Novi.</p>
+<p>Mendengar janji dan kepastian dari kedua pejantannya, semangat Novi seketika meledak hebat! Kebinalannya mencapai puncak. Dengan ketangkasan lisan yang tiada tandingannya, Novi tidak hanya mengulum batang mereka, tetapi juga menundukkan kepalanya lebih dalam ke bawah selangkangan.</p>
+<p>Ia memanjakan dan melumat kantung testis milik Parjo dan Rahman secara bergantian dengan teramat mesra. Lidah basahnya menjilat lembut bola-bola kontol yang hangat dan berpeluh jantan, menyedotnya pelan dengan bunyi decapan halus. Slrrrp... slurrrph...</p>
+<p>Isapan nikmat di bola-bola kontol itu seketika membuat Parjo dan Rahman mengerang kesetanan. Urat-urat di leher kedua kuli itu menegang keras.</p>
+<p>&quot;ANJING! MATENG GUE! MAU KELUAR nih, Ustadzah!&quot; raung Parjo histeris dengan napas memburu, matanya membelalak beringas dipenuhi ekstase puncak.</p>
+<p>Parjo langsung mengambil alih batangnya dari mulut Novi. Dengan telapak tangan kasarnya yang kapalan, Parjo mengocok batangnya sendiri secara amat cepat, beringas, dan bertenaga kuli, memanfaatkan pelumas liur tebal sang ustadzah yang melapisi seluruh batangnya. Plak-plak-plak-plak!</p>
+<p>Urat-urat di leher dan dada berbulu Parjo menegang keras. Ia menjambak pelan jilbab dusty pink Novi, mengarahkan puncak kontol berkulupnya tepat beberapa sentimeter di depan wajah cantik sang ustadzah.</p>
+<p>&quot;AHHH! RASAIN NI AIR WUDHU PEJU KULI, USTADZAH BINAL!&quot; teriak Parjo meluapkan kenikmatan liarnya.</p>
+<p>Novi mendongakkan wajahnya dengan senyuman manis, berseri-seri, dan penuh kebahagiaan menatap lurus ke arah Parjo. Kedua telapak tangannya disatukan rapat di bawah dagunya, membentuk mangkuk penadah di bawah wajahnya.</p>
+<p>Crooooott! Crrrrooott! Croooott! Crooott!</p>
+<p>Semburan peju kental pertama dari Parjo meluncur deras, membasahi dahi, pipi, dan hidung Novi. Novi tersenyum bahagia merasai kehangatan cairan amis itu memoles kulit mukanya, sementara sisa lelehan jatuh menetes ke wadah tangannya di bawah dagu.</p>
+<p>Melihat Parjo meraungkan kenikmatan puncak, Rahman juga kesetanan. Matanya berkilat dominan dengan napas memburu berat. Sang mandor mengambil alih mengocok batangnya yang tebal bergerigi tasbih, berkilat basah oleh lapisan liur tebal sang ustadzah. Plak-plak-plak!</p>
+<p>Desis gesekan kulit berpeluh dan liur bercampur hentakan kocokan beringas memenuhi ruangan.</p>
+<p>&quot;HHNGGGH! Abi juga udah di ujung tanduk nih, ustadzah...&quot; geram Rahman dengan suara bariton berat yang serak dan sarat gairah penaklukan. &quot;Tambahin ludahnya ustadzah! Biar makin licin!&quot;</p>
+<p>Novi dengan penuh kepatuhan dan kebahagiaan mengumpulkan bentukan liurnya di kerongkongan, lalu meludahi batang berurat Rahman yang sedang dikocok kencang. Cihhh!</p>
+<p>Pelumas ludah segar itu membuat kocokan Rahman makin licin, nyaring, dan beringas. Rahman mencengkeram rahang Novi, mengarahkan puncak gerigi tasbihnya lurus tepat ke arah bibir merekah sang ustadzah.</p>
+<p>&quot;TERIMA INI, USTADZAH! AHHH!&quot;</p>
+<p>Crooooott! Crrrrooott!</p>
+<p>Semburan peju kental kedua milik Rahman meledak kencang, menyembur deras menghantam pipi kanan, dagu, dan bibir merekah Novi. Rahman menggeram panjang penuh kemenangan, panggulnya menghentak-hentak di udara menikmati detik-detik pelepasannya.</p>
+<p>&quot;Hhaah... Hhaah... Puas banget gue...&quot; desah Rahman terengah-engah dengan dada membusung bangga.</p>
+<p>Rahman dan Parjo saling melempar pandangan lalu terbahak puas bersamaan. Keduanya terkekeh binal menatapi hasil karya mereka: Ustadzah Novi yang terhormat kini berlutut pasrah, paras cantiknya bergelimang putih kental sperma ganda, sementara kedua tangannya menangkup bahagia menadah lelehan peju di bawah dagunya dengan senyuman paling manis dan penuh cinta.</p>
+<p>*</p>
+<p>Novi bangkit berdiri, melangkah gemulai menuju cermin rias di sudut ruangan. Paras cantiknya tampak bergelimang bercak putih kental sperma ganda milik Parjo dan Rahman. Dengan jemari lentiknya, Novi menggerakkan ujung jarinya mengerok dan menyapu sisa-sisa peju kental yang menempel di dahi, pipi, dan dagunya. Ia mengumpulkan lelehan peju amis tersebut dan menampungnya di telapak tangan kirinya hingga terkumpul genangan peju kental yang cukup melimpah.</p>
+<p>Setelah merasa genangan peju di tangannya cukup banyak, Novi berbalik. Ia berjalan pelan menundukkan tubuhnya kembali berlutut di hadapan Parjo dan Rahman yang duduk santai di tepi ranjang.</p>
+<p>Novi menatap kedua pria itu—khususnya Parjo yang berkulit legam dan non-muslim—dengan pandangan mata sayu nan binal berbalut wibawa ala guru tahfidz yang teramat manis.</p>
+<p>&quot;Abi Parjo... Abi Rahman... perhatiin Ustadzah baik-baik ya,&quot; bisik Novi dengan suara merdu, mendayu-dayu dan sensual. &quot;Khususnya Abi Parjo nih... kan Abi non-muslim dan tadi penasaran banget pengen lihat Ustadzah wudhu pakai peju... Sini Abi, Ustadzah ajarin tata cara dan rukun wudhu yang benar pakai peju kental Abi berdua...&quot;</p>
+<p>Parjo menegakkan duduknya antusias, matanya tak berkedip menatapi gundukan peju di telapak tangan Novi dan paras binal sang ustadzah. &quot;Wah, beneran mau diajarin nih, Dek? Gimana urutan fiqihnya?&quot;</p>
+<p>Novi mengulas senyum manis nan merayu seraya merapatkan lututnya.</p>
+<p>&quot;Dalam syariat Islam, wudhu itu ada rukunnya dan harus tertib, Abi...&quot; tutur Novi lancar dengan nada lembut mendayu yang bergetar gatal. &quot;Rukun yang pertama... niat dan membasuh seluruh bagian wajah...&quot;</p>
+<p>Novi mengambil sebagian peju kental di tangannya menggunakan jemari kanan, lalu dengan gerakan memutar yang sangat halus dan sensual, ia meratakannya memoles seluruh paras cantiknya—mulai dari dahi, pipi mulus, hingga dagu. &quot;Nawaitul wudhuu-a liraf'il hadatsil ashghari fardhallillaahi ta'aala... Tuh, diratain dari batas tumbuh rambut dahi sampai dagu...&quot;</p>
+<p>Parjo menelan ludah kasar menyaksikan wanita terhormat itu mengoleskan sperma kulinya ke wajah sendiri sambil melafalkan niat berbahasa Arab. &quot;Gila...mengkilap banget mukamu dipoles peju gitu ustadzah, ...&quot;</p>
+<p>&quot;Terus rukun kedua...&quot; sambung Novi mendayu sensual, &quot;Membasuh kedua tangan sampai siku...&quot;</p>
+<p>Novi mengambil sisa peju di tangannya, mengoleskannya dari pergelangan tangan kanan mengurut perlahan naik hingga ke siku, lalu bergantian ke tangan kiri dengan gerakan membelai yang amat erotis. &quot;Tuh Abi Parjo... harus sampai siku ya, nggak boleh setengah-setengah...&quot;</p>
+<p>&quot;Mantap banget cara ngajarnya...&quot; kekeh Parjo berdecak kagum.</p>
+<p>&quot;Lanjut rukun ketiga... mengusap sebagian kepala...&quot; Novi melepaskan simpul jilbab dusty pink-nya sebentar, menyelipkan jemarinya yang berlumur peju ke ubun-ubun rambut hitamnya, mengusapnya lembut seraya mendesah halus. &quot;Ssshh... meresap banget hangatnya peju Abi di kulit kepala Ustadzah...&quot;</p>
+<p>&quot;Rukun keempat... membasuh kedua kaki sampai mata kaki...&quot; Novi mengulurkan paha dan kaki mulusnya, mengusapkan sisa sperma di jemarinya ke punggung kaki dan pergelangan kaki kanan serta kirinya hingga berkilat basah.</p>
+<p>&quot;Dan rukun yang terakhir... Tertib! Artinya harus berurutan sesuai syariat, nggak boleh diloncat-loncat,&quot; pungkas Novi tersenyum binal nan anggun menatap Parjo. &quot;Gimana Abi Parjo sayang...? Sudah paham kan tata cara wudhu peju dari Ustadzah binalmu ini...?&quot;</p>
+<p>Parjo terbahak-bahak puas seraya menepuk paha berbulunya. &quot;Paham banget, Ustadzah! Guru ngaji paling top dan paling binal sedunia!&quot;</p>
+<p>Novi merapikan kembali jilbab dusty pink yang beraroma amis peju di kepalanya dengan anggun. &quot;Alhamdulillah... wudhu peju Ustadzah sudah sah... Sekarang Ustadzah siap salat...&quot;</p>
+<p>Parjo dan Rahman duduk santai di kasur, menonton &quot;pertunjukan&quot; itu dengan mata lapar. Mereka melihat Novi mengenakan mukena putihnya yang bersih. Ada kontras yang luar biasa antara kain putih suci itu dengan noda sperma yang mulai mengering di sudut jidat dan pipinya.</p>
+<p>Novi membentangkan sajadah—sisi yang masih kering—lalu bertakbir. &quot;Allahu Akbar...&quot;</p>
+<p>Selama Ustadzah Novi menjalankan ibadah salat, Parjo dan Rahman tak henti-hentinya melontarkan godaan dan ocehan binal dari tepi ranjang. Rahman menyandarkan punggungnya di kepala ranjang seraya memperhatikan Novi yang sedang khusyuk bertakbir. Ia menyenggol lengan Parjo pelan.</p>
+<p>&quot;Jo... kira-kira salatnya Ustadzah diterima nggak ya?&quot; tanya Rahman santai dengan dahi berkerut konyol.</p>
+<p>Parjo terkekeh binal, menyalakan sebatang kretek seraya menatapi bokong Novi yang terbalut mukena putih. &quot;Kayanya diterima, Man! Soalnya kan wudunya pakai peju non-muslim punya gue. Pasti diterima lah!&quot;</p>
+<p>Rahman menyemburkan tawa kecilnya. &quot;Hahaha! Ngaco lu, Jo! Mana ada syariat begitu!&quot;</p>
+<p>&quot;Hahaha! Tapi emang anjing nih Ustadzah, Man...&quot; bisik Parjo menggeleng-gelengkan kepala dengan muka kagum bercampur binal. &quot;Liarnya nggak ketulungan!&quot;</p>
+<p>&quot;Asli, Jo. Liarnya ngalahin lonte jalanan,&quot; sahut Rahman menyetujui seraya menyunggingkan seringai puas.</p>
+<p>Parjo menyedot kreteknya dalam-dalam. &quot;Iya bener, Man... Gak pernah gue nyangka, fantasi liar gue bisa terwujud nyata. Mana yang mewujudin bergelar ustadzah lagi... Anjing, puas banget gue!&quot;</p>
+<p>Rahman terkekeh rendah seraya menepuk bahu kekar Parjo. &quot;Hahaha! Mesti bersyukur lo, Jo! Dapet bidadari ustadzah paling penurut.&quot;</p>
+<p>Rahman memiringkan kepalanya, menatap Parjo dengan dahi berkerut heran. &quot;Tapi bentar deh, Jo... Kok bisa-bisanya lo dapet ide fantasi kelewat aneh gitu sih? Kenapa lo nggak pernah cerita sama gue dari dulu? Padahal kan waktu sama janda dulu bisa aja lu laksanain tu fantasy.&quot;</p>
+<p>Parjo terkekeh binal seraya menyemburkan asap kreteknya ke atas. &quot;Ya elah, Man! Gua udah pernah nyoba minta, tapi dia kagak mau, suruh dia pakai hijab waktu ngentot aja dia kagak mau!!&quot;</p>
+<p>Rahman tertawa terkekeh menyetujui. &quot;Hahaha! Iya juga sih, emang agak pasif tu janda. Tapi happy lu ya sekarang, bisa wujudin fantasy lu sama ustadzah langsung!&quot;</p>
+<p>Parjo tertawa lepas. &quot;Ya iyalah happy banget gue, mana liar banget nih Ustadzah. Kalau lo nggak punya fantasi liar kayak gue, Man?&quot;</p>
+<p>&quot;Ada, tapi nggak tahu, Ustadzah kita ini mau apa enggak wujudinnya,&quot; sahut Rahman santai.</p>
+<p>Parjo yang penasaran pun menyela, &quot;Emang tentang apaan, Man?&quot;</p>
+<p>&quot;Haha sulit gua jelasinnya. Intinya tuh gua pengen liat wanita itu mau ngelayanin gua bagai raja dan gak jijikan,&quot; jawab Rahman.</p>
+<p>Parjo tampak bingung. &quot;Hah, gak paham gua. Kan kita udah dilayanin jadi raja, Man, sekarang.&quot;</p>
+<p>&quot;Iya, tapi pelayanan yang gua mau harus full service,&quot; jelas Rahman.</p>
+<p>&quot;Perasaan udah full service ni ustadzah,&quot; balas Parjo heran.</p>
+<p>Rahman tertawa terbahak-bahak. &quot;Hahaha ntar aja lah, sulit gua jelasinnya ke otak lo yang gak nyampe.&quot;</p>
+<p>&quot;Ahh bangsat lo!&quot; umpat Parjo sambil tertawa.</p>
+<p>Novi yang mendengar percakapan santai namun sangat vulgar dan menggelitik dari kedua kulinya berusaha keras menahan napas dan menahan tawa gatalnya. Suaranya bergetar menahan desahan serta kekehan yang nyaris lolos di sela-sela melafalkan bacaan salat. Setiap kali ia merendahkan tubuhnya dalam posisi sujud, aroma amis-gurih peju kental yang mengering di wajahnya menusuk tajam ke hidungnya, berpadu dengan gesekan kain mukena di kewanitaannya yang sensitif, memicu denyut gairah terlarang yang membuat selangkangannya kian basah.</p>
+<p>Novi memejamkan mata erat-erat di atas sajadah, menahan luapan nikmat dan rasa malu yang membakar batin binalnya sebelum akhirnya menolehkan kepala menyelesaikan salatnya. &quot;Assalamu'alaikum Warahmatullah... Assalamu'alaikum Warahmatullah...&quot;</p>
+<p>Usai salam, Novi tidak langsung bangkit. Ia menangkupkan tangan, berdoa dengan sangat tulus.</p>
+<p>&quot;Ya Allah, Ya Rabb... terima kasih atas nikmat gempuran kontol kuli yang luar biasa nikmat hari ini...&quot; tutur Novi dengan nada doa yang merdu mendayu, khusyuk, namun lafalnya teramat vulgar dan binal. &quot;Berikanlah kesehatan, stamina tanpa batas, dan rezeki melimpah untuk kedua Abi jantan hamba... Jadikanlah kontol berurat Abi Rahman dan kontol berkulup Abi Parjo selalu tegang keras bagai batu, kekar berurat, dan selalu penuh dengan lahar peju kental yang melimpah ruah...&quot;</p>
+<p>Novi menengadahkan kedua tangannya yang masih berlumur sisa peju kental, matanya terpejam dengan napas bergetar sensual. &quot;Dan ya Allah... luaskanlah liang memek Ustadzah Novi ini, Ya Allah... Bikin memek hamba makin melar, makin longgar, dan pasrah disiksa... agar memek gatal hamba ini sanggup terus menampung hunjaman dua kontol monster kuli Abi berdua tanpa rasa kapok... Kunci pulalah mata dan pikiran Mas Ruri agar selalu buta dari perselingkuhan ini, Ya Rabb... Biarkanlah titid mungil Mas Ruri tetap loyo dan tak berdaya, agar hamba selalu punya alasan batin untuk terus menyerahkan memek hamba pada kejantanan Abi Rahman dan Abi Parjo... Jadikanlah Ustadzah Novi ini pemuas dan budak kontol Abi berdua selamanya... Aamiin ya Rabbal 'Alamiin...&quot;</p>
+<p>Doa yang keluar dari bibir mungil itu begitu kontradiktif namun terasa sangat jujur. Ego maskulin Parjo dan Rahman seolah meledak mendengarnya. Tanpa diperintah, kedua batang yang tadinya lemas perlahan-lahan mulai berdenyut kencang, menegang keras, dan berdiri tegak dengan perkasa.</p>
+<p>Novi mengakhiri doanya, mengusap wajah cantiknya yang berlumur sisa peju dengan kedua telapak tangan. Begitu Novi memutar tubuhnya menghadap ranjang, Rahman dan Parjo seketika tertawa terbahak-bahak heboh men-troll sang ustadzah.</p>
+<p>&quot;HAHAHAHA! ANJING! Bener-bener gak ada obat Ustadzah kita satu ini, Man!&quot; seru Parjo terbahak-bahak sampai menepuk paha berbulunya. &quot;Doa sama Tuhan, tapi doanya gila bangett, Hahaha! Parah banget lu, Ustadzah!&quot;</p>
+<p>Rahman ikut tertawa binal seraya menggelengkan kepala. &quot;Hahaha! Baru kali ini gue denger doa tapi lafalnya kotor banget. Bener-bener bini biadab tapi mantap!&quot;</p>
+<p>Ustadzah Novi yang di-troll habis-habisan oleh kedua kulinya bukannya malu atau marah. Pipi cantiknya merona merah hangat, dan tawa renyah nan binal langsung meledak dari bibirnya.</p>
+<p>&quot;Cekikikan... Hihihi... itukan yang pengen didenger Abi Parjo sama Abi Rahman!&quot; kekeh Novi merajuk manja seraya menggerakkan bahu mukenanya, matanya berbinar-binar bahagia. &quot;Lagian Novi doanya jujur dari ulu hati Novi, Abi... Memang itu yang Novi butuhin... Lagian tuh lihat, baru juga didoain bentar, kontol Abi berdua langsung tegang keras mengacung lagi gitu... Cekikikan...</p>
+<p>Rahman menyeringai dominan. Pria itu langsung bergeser mundur ke tengah ranjang jati berukuran king size tempatnya tadi duduk—ranjang pengantin Ruri dan Novi yang terbalut seprai sutra krem nan rapi. Tanpa ragu, Rahman merebahkan tubuh tegapnya yang telanjang ke sisi kanan kasur, persis di tempat biasa Ruri merebahkan diri setiap malam.</p>
+<p>&quot;Kalau sudah tegang begini, ya harus diservis di tempat yang selayaknya, Ustadzah,&quot; ujar Rahman seraya menepuk-nepuk kasur empuk di sampingnya. &quot;Sini naik. Abi pengin ngerasain empuknya kasur mahal suamimu.&quot;</p>
+<p>Parjo menyeringai binal, melangkah menghampiri sisi kasur lainnya. Tangan kasarnya menyambar foto pernikahan berbingkai perak yang bertengger di atas nakas. Di dalam foto itu, Ruri tampak tersenyum tampan mengenakan jas hitam mendampingi Novi yang anggun bergaun pengantin putih.</p>
+<p>&quot;Lihat nih, Man,&quot; celetuk Parjo terkekeh seraya mensejajarkan bingkai foto itu tepat di samping wajah Rahman. &quot;Lakinya senyum-senyum di foto, nggak tahu kalau tempat tidurnya udah kita kuasai. Kira-kira kasur semewah ini bakal lebih bergetar dihantam kontol kuli atau titid loyo lakinya ya, Man?&quot;</p>
+<p>Novi yang masih berlutut di atas sajadah mengamati pemandangan tersebut. Penglihatan atas dua kuli telanjang yang tanpa beban menguasai kasur pengantinnya memicu desir adrenalin yang membakar rasa malunya. Disonansi moral menghantam benaknya sekilas, namun keinginan untuk menyerahkan diri secara total melumpuhkan logika hukum dan norma.</p>
+<p>Dengan jemari gemetar berbalut gairah, Novi melepaskan ikatan mukena putihnya dan membiarkannya jatuh terhampar di lantai. Gamis hijau lumutnya menyusul ditarik melewati kepala, menyisakan tubuh telanjang bulat berbalut jilbab dusty pink yang lecek dan beraroma amis sperma.</p>
+<p>&quot;I-iya, Abi...&quot; bisik Novi seraya merangkak naik ke atas ranjang pengantinnya dengan tubuh telanjang berbalut jilbab dusty pink yang amis peju. Kaki mulusnya melintasi seprai sutra yang biasa ia jaga kebersihannya. Novi membenamkan wajahnya di atas bantal tidur suaminya, lalu dengan kepasrahan mutlak mulai melahap dan mengulum kontol tasbih Rahman yang mengacung tegap di hadapannya. &quot;Ranjang ini... sekarang punya Abi berdua...&quot;</p>
+<p>Melihat Novi sudah menungging di atas kasur pengantin sambil mengulum kontol Rahman, Parjo tak membuang waktu. Kuli itu meletakkan bingkai foto pernikahan Ruri tepat di samping bantal menghadap ke arah mereka, lalu merangsek maju ke belakang panggul semok sang ustadzah.</p>
+<p>Jlebbb! Dalam satu sentakan beringas, Parjo langsung menancapkan batangnya yang tebal berkulup masuk menembus liang intim Novi dari belakang hingga mentok. Parjo mulai menggenjot panggulnya secara brutal dan tanpa ampun, membuat ranjang jati bernilai puluhan juta itu berderit nyaring dan berguncang hebat.</p>
+<p>Di tengah guncangan dahsyat ranjang pengantin yang berderit kencang, Rahman menahan kepala Novi dan mengangkat bingkai foto pernikahan tepat di depan mata sang ustadzah. &quot;Rasain kasurmu goyang, Ustadzah! Jawab yang jujur sambil dientot Parjo... ranjang ini lebih nikmat dipakai tidur sama lakimu, atau dipakai dientot kuli kayak kami?!&quot;</p>
+<p>Novi menatap foto suaminya dengan mata memutih dipenuhi ekstase berahi saat rahimnya dihantam bertubi-tubi di atas kasurnya sendiri. &quot;A-AHHH! L-lebih nikmat... dientot Abi Parjo sama Abi Rahman! Mas Ruri nggak pernah bisa bikin kasur ini bergetar kayak gini! Kasur ini milik Abi berdua... AHHH!&quot; jerit Novi histeris di atas bantal suaminya.</p>
+<p>&quot;Nah, gitu dong! Biar lakimu nonton dari foto gimana bini ustadzahnya kita bikin menjerit di ranjangnya sendiri!&quot; seru Parjo beringas kian mempercepat tempo genjotannya.</p>
+<p>Rahman kembali menyodorkan kejantanan bergerigi tasbihnya ke mulut Novi yang sedang merintih kenikmatan. Novi melahapnya rakus seraya panggulnya dihujam tanpa jeda oleh Parjo dari belakang. Hentakan keras dan gempuran ganda itu seketika merobek kerapian ranjang pengantin: bantal-bantal berhamburan, seprai sutra krem tercabut kusut, dan ranjang jati berderit hebat berpadu desahan binal sang ustadzah yang menodai ruang paling sakral dalam rumah tangganya.</p>
+<p>Wajah Ustadzah Novi terbenam begitu dalam di atas bantal tidur utama milik Ruri. Permukaan kain sutra dingin itu masih menyisakan aroma lavender dan sabun pria steril milik sang suami—aroma kehidupan tertib, terhormat, dan tanpa cela yang selama ini membelenggu jiwanya. Namun kewarasan itu dihancurkan secara brutal oleh rasa asin-kecut peluh pangkal paha Rahman yang mengganjal kerongkongannya. Bau tembakau cengkeh murahan membakar indra penciumannya, sementara di belakang, paha legam Parjo yang berpasir dan berpeluh tebal mengunci pinggulnya bagai catok besi. Setiap kali panggul kasar sang kuli menyentak maju, rahimnya dihujam hingga ke dasar terdalam, mengirimkan rasa perih terlarang yang seketika bermutasi menjadi gelombang sengatan nikmat yang memabukkan.</p>
+<p>Di tengah deru napas yang memburu dan ranjang jati yang berderit menyedihkan, tangan berotot Rahman menyambar bingkai perak di atas nakas. Dinginnya kaca foto itu ditekan tepat di depan pelupuk mata Novi yang basah oleh air liur dan air mata.</p>
+<p>&quot;Tatap muka lakimu, Ustadzah...&quot; bisik Rahman dingin, suaranya sarat racun penaklukan yang menusuk langsung ke ulu hati Novi. &quot;Lihat senyum orang suci ini. Dia memeras keringat di kantor ber-AC demi membelikanmu istana dan kasur puluhan juta, tapi ranjang pengantinnya justru bergetar hebat bukan karena cintanya, melainkan karena memek bini solehahnya melar digempur kuli proyek...&quot;</p>
+<p>Kata-kata itu menghantam batin Novi lebih keras daripada dorongan fisik mana pun. Setiap kali Parjo menghujamkan batangnya dari belakang, wajah Novi terhentak ke depan, memaksa bibirnya yang belepotan cairan menabrak kaca tepat di atas wajah tersenyam Ruri. Tatapan suaminya di dalam foto begitu tulus, begitu mempercayainya sebagai bidadari surga yang suci. Rasa berdosa menusuk dadanya bagai sembilu, meremukkan seluruh harga diri dan gelar tahfidz-nya. Namun di situlah racunnya: semakin ia merasa kotor, hina, dan bejat di depan wajah suaminya sendiri, dinding rahimnya justru menjepit kian kejang dan basah kuyup. Jiwa masokisnya bersorak gila dalam ekstase kehinaan mutlak.</p>
+<p>&quot;A-AHHH! ABI RAHMAN... ABI PARJO... AHHH!&quot; jerit Novi parau saat hisapannya terlepas sejenak. &quot;Maafin Novi, Mas Ruri... ahhh... tapi kontol Abi enak banget... AHHH!&quot;</p>
+<p>Rahman menyeringai puas melihat kehancuran mental sang ustadzah. &quot;Jo, cabut dulu sebentar... Gantian. Gue mau liat langsung ekspresi mukanya pas gue hajar dari depan di kasur suaminya.&quot;</p>
+<p>Parjo mencabut batangnya yang basah kuyup dengan bunyi hisapan basah. Plop! Rahman segera menarik kedua lengan Novi, membalikkan tubuh sang ustadzah hingga telentang melintang di tengah kasur. Rahman menggepit dan merentangkan kedua kaki mulus Novi tinggi-tinggi di atas pundaknya, melipat panggul Novi hingga selangkangannya yang bengkak merekah terekspos telanjang lurus ke arahnya.</p>
+<p>Jlebb... jesssh!</p>
+<p>&quot;AAAHHH! YA ALLAH... DITUSUK DARI DEPAN... MENTOK BANGEET!&quot; jerit Novi mendongak, matanya memutih saat gerigi tasbih Rahman kembali mengoyak rahimnya dari posisi terlipat.</p>
+<p>Parjo merangsek naik ke atas seprai sutra tanpa memedulikan butiran semen kering di lututnya. Duduk berlutut menaungi tubuh Novi, tangan kasarnya yang tebal mencengkeram payudara montok sang ustadzah dengan remasan kasar tanpa ampun. Tekanan itu seketika memicu letupan biologis: cairan ASI putih hangat memancar deras dari puting yang mengeras kencang.</p>
+<p>Parjo menundukkan wajahnya yang berpeluh legam, menyambar puting itu dan melumatnya dengan hisapan lapar bagai binatang buas. Slurrrp... chok... chok...</p>
+<p>Novi melolong panjang, tubuhnya melengkung ke atas menerima siksaan ganda tersebut. Rahimnya dirobek dari bawah oleh gerigi tasbih Rahman, sementara dadanya disedot rakus oleh kuli kasar yang bahkan tak beriman pada agamanya. Naluri keibuan dan kesucian yang paling agung dalam dirinya kini diperah di atas kasur pengantin hanya untuk memuaskan dahaga buruh bangunan. Namun rintihan yang lolos dari bibirnya bukan penolakan, melainkan ratapan penyerahan diri yang putus asa: &quot;AAAKHHH... hisap terus, Abi Parjo! Habiskan susu Ustadzah... telan semuanya... jadikan Novi budak pemuas Abi selamanya!&quot;</p>
+<p>Di tengah jepitan nikmat ganda—rahimnya dihantam Rahman dan payudaranya disedot Parjo—otak binal Ustadzah Novi mendadak terbakar oleh rasa lapar penyerahan diri yang teramat gila. Dengan napas terengah-engah dan peluh membasahi lehernya, Novi melirik dua pejantannya bergantian.</p>
+<p>&quot;Abi-Abi sayang...&quot; rengek Novi mendayu-dayu dengan suara binal berkaca-kaca. &quot;Nanti... kalau Abi berdua mau keluar peju... tolong tumpahin di mulut Novi aja ya...? Please... Abi...&quot;</p>
+<p>Rahman menaikkan irama hentakan panggulnya seraya menatap lurus mata Novi. &quot;Lho? Kenapa harus di mulut, Sayang?&quot;</p>
+<p>&quot;Soalnya... mulut Novi iri, Abi Rahman...&quot; rengek Novi merintih manja dengan mata berkaca-kaca menatap sang mandor. Suaranya bergetar antara keputusasaan dan nafsu pemujaan yang akut. &quot;Tadi muka, dahi, tangan, sama kaki Novi udah disucikan pakai wudhu peju Abi berdua... Tubuh luar Novi udah penuh berkah kuli kalian... Tapi mulut sama kerongkongan Novi belum kebagian sama sekali! Novi iri... Novi pengen mulut suci Ustadzah ini bener-bener menelan tuntas peju kental Abi berdua... Biar batin Novi nggak kelaparan lagi, Abi...&quot;</p>
+<p>Rahman menyeringai dingin, matanya menatap Novi tanpa setitik pun rasa iba. &quot;Nggak sudi! Abi nggak bakal buang peju di mulutmu sekarang, Ustadzah!&quot;</p>
+<p>Novi tersentak, tatapannya memelas bingung di tengah guncangan panggul sang mandor. &quot;K-kenapa, Abi Rahman...?&quot;</p>
+<p>&quot;Karena tempat tidur lakimu ini harus ditandai!&quot; geram Rahman tajam seraya menancapkan panggulnya menembus dasar rahim Novi hingga wanita itu tersedak. &quot;Abi mau benih kuli Abi meluap dari memekmu dan membanjiri seprai sutra ini! Kasur pengantin ini harus menyerap bau busuk sperma Abi sampai ke busanya yang paling dalam, biar tiap malam lakimu tidur di atas kuburan harga dirinya sendiri!&quot;</p>
+<p>Penolakan berdarah dingin itu menghancurkan sisa-sisa martabat Novi sebagai nyonya rumah. Ia disadarkan bahwa dirinya bukan pasangan yang dihormati, melainkan tanah rampasan perang yang sedang dipatok benderanya. Hinaan itu merayap bagai racun manis ke sumsum tulangnya, membuatnya semakin putus asa mendamba kehancuran moral yang lebih dalam. Dengan air mata berdosa yang membanjiri pipinya, Novi menoleh ke arah Parjo, menatap sang kuli dengan tatapan memelas yang mengemis kenistaan.</p>
+<p>&quot;Abi Parjo...&quot; bisik Novi memelas, jemari lentiknya mengelus paha berbulu Parjo. &quot;Abi Rahman nggak mau... Kalau gitu Abi Parjo aja ya? Obatin rasa iri mulut Ustadzah... Tumpahin peju kental Abi Parjo di mulut Novi ya...? Please...&quot;</p>
+<p>Parjo yang mendengar ustadzah terhormat mengemis spermanya seketika terbahak-bahak puas. &quot;HAHAHA! ANJING! Bener-bener lonte kelas satu kamu ini, Ustadzah! Ya udah, karena Rahman nggak mau, Abi turutin permintaanmu!&quot;</p>
+<p>Parjo melepaskan isapan putingnya dengan bunyi plop basah, lalu bangkit berlutut tegap menaungi kepala Novi. Parjo mengarahkan batangnya yang tebal berkulup tepat di depan bibir merekah sang ustadzah. &quot;Tapi ada syaratnya, Ustadzah!&quot;</p>
+<p>&quot;A-apa syaratnya, Abi Parjo...?&quot; desah Novi pasrah.</p>
+<p>&quot;Mulutmu nggak cuma Abi kasih peju, tapi mulutmu bakal Abi entot persis kayak memek!&quot; gertak Parjo beringas.</p>
+<p>Novi membelalak binal, lalu tersenum sangat bahagia seraya membuka mulutnya lebar-lebar. &quot;Iya, Abi Parjo! Entot mulut Ustadzah kayak memek! Hancurin kerongkongan Novi!&quot;</p>
+<p>Sreett!</p>
+<p>Parjo mencengkeram jilbab dusty pink yang membingkai wajah alim Novi, menyentaknya ke belakang hingga leher jenjang sang ustadzah tertarik tegang. Tanpa aba-aba, ia melesakkan seluruh batang berkulupnya yang tebal menembus rongga mulut Novi, menghujam langsung ke pangkal tenggorokan.</p>
+<p>Chok-chok-chok-chok!</p>
+<p>Tidak ada kelembutan, tidak ada rasa hormat. Parjo memperlakukan mulut penceramah itu persis seperti liang senggama binatang. Di bawah, rahimnya digilas tanpa jeda oleh gerigi tasbih Rahman; di atas, kerongkongannya disodok liar hingga Novi tersedak-sedak dan tercekik. Air liur berbusa meleleh deras dari sudut bibirnya yang meregang bengkak, membasahi dagu dan merayap ke lehernya. Oksigen menipis, pandangannya berkunang-kunang di ambang pingsan. Namun di titik itulah jiwa masokis Novi mencapai katarsis tertingginya: semua kepalsuan status sosial, beban moral keluarga, dan jubah kesucian palsu yang selama ini mencekiknya kini hancur berkeping-keping di bawah kekasaran dua kuli yang tak peduli siapa dirinya selain onggokan daging pemuas dahaga.</p>
+<p>Hentakan ketat di kerongkongan Novi yang basah dan sempit akhirnya mendorong Parjo ke batas akhir staminanya. Urat-urat di paha dan dada berbulu Parjo menegang keras.</p>
+<p>&quot;AAAKHHH! NGGAK TAHAN LAGI GUE! TELAN SEMUA LAHAR GUE, USTADZAH BINAL!&quot; raung Parjo histeris.</p>
+<p>Parjo menekan batangnya sedalam mungkin hingga pangkalnya menekan bibir Novi. Crooooott! Crrrrooott! Croooott! Semburan lahar sperma kental, panas, dan melimpah ruah milik Parjo meledak deras langsung membanjiri kerongkongan sang ustadzah.</p>
+<p>Novi tidak membuang setetes pun. Dengan kerongkongan yang bergerak naik-turun teguk demi teguk, Novi menelan habis seluruh lahar peju Parjo dengan gembira. Glek... glek... slurrrp! Rasa iri mulutnya terbayar lunas dan sempurna.</p>
+<p>Melihat Novi menelan habis sperma Parjo tepat di depan matanya sementara liang intim di bawahnya kejang hebat mencengkeram akibat orgasme serviks, birahi teritorial Rahman meledak ke titik puncak!</p>
+<p>&quot;SEKARANG GILIRAN RAHIMMU ABI SEGEL, USTADZAH! AAAKKKH!&quot; raung Rahman menggelegar.</p>
+<p>Rahman mencengkeram kedua pinggul Novi kencang, mengangkat panggul sang ustadzah sedikit ke udara, lalu menghunjamkan kontol tasbihnya menembus mulut rahim sedalam-dalamnya tanpa memberi jeda keluar sedikit pun.</p>
+<p>Crooooott! Crrrrooott! Croooott! Croooott!</p>
+<p>Semburan benih hangat nan kental milik Rahman membanjiri seluruh sudut rahim Novi. Liang intim sang ustadzah yang sudah melar tak sanggup lagi menampung volume benih yang melimpah ruah tersebut. Seketika itu juga, gumpalan sperma putih kental Rahman meluap deras keluar dari celah intim Novi, mengalir membasahi paha, meluber ke selangkangan, dan merembes dalam mengotori seprai sutra krem serta busa kasur pengantin Ruri.</p>
+<p>&quot;AAAHHH! YA ALLAH... AMPUN... PENUH BANGEET!&quot; lolong Novi melengking tinggi, suaranya parau tersiksa kenikmatan puncak saat panggulnya mengejang kaku. &quot;BANJIR, ABI... PEJU KULI MEREMBES KE KASUR MAS RURI... AHHHH!&quot; Jeritan itu menjadi kalimat penutup dari keruntuhan moralnya, sebelum tubuhnya ambruk tak bertulang menimpa seprai yang basah kuyup.</p>
+<p>Keheningan perlahan merayap di kamar tidur utama. Rahman mencabut batangnya perlahan dengan bunyi hisapan basah yang nyaring. Plop! Tubuh polos Ustadzah Novi ambruk pasrah di atas kasur pengantinnya yang kini rusak parah—berantakan oleh tumpahan ASI, noda rembesan sperma ganda yang mengering, dan bantal-bantal yang berhamburan. Bingkai foto pernikahan Ruri tergeletak telungkup di lantai bawah kasur.</p>
+<p>Rahman dan Parjo berbaring santai di sisi kiri dan kanan Novi.</p>
+<p>Novi meringkuk damai di tengah himpitan dua dada berotot yang masih basah oleh keringat. Wajah ayunya bersandar di dada legam Rahman, sementara jemari lentiknya terbenam pasrah di sela bulu paha Parjo. Menghirup perpaduan pekat antara asap kretek murahan, aroma asam peluh buruh, dan rasa amis peju yang masih melekat di dinding kerongkongannya, Ustadzah Novi tersenyum begitu teduh dan anggun. Beban moralitas, tuntutan kesucian palsu, dan pernikahan sterilnya telah lebur berkeping-keping di atas ranjangnya sendiri. Di sana, di antara noda sperma dan seprai sutra yang koyak, ia akhirnya menemukan kedamaian gelapnya: ia bukan lagi milik Ruri, melainkan tanah garapan yang telah ditaklukkan seutuhnya oleh dua kuli perkasa tersebut.</p>
+<p>Keheningan kembali merayap di kamar tidur utama. Ustadzah Novi bersandar nyaman di dada bidang Rahman yang hangat, sementara Parjo berbaring santai di sisi lainnya. Di lantai dekat kaki kasur, bingkai foto pernikahan Ruri dan Novi masih tergeletak telungkup—diabaikan begitu saja, tak ada seorang pun yang berniat memungutnya.</p>
+<p>&quot;Masih kuat, Ustadzah? Dari pagi lho kita gempur,&quot; celetuk Parjo terkekeh seraya menyalakan sebatang kretek.</p>
+<p>Novi mengulas senyum manis nan binal, membelai bulu-bulu di paha Parjo. &quot;Masih, Abi... Badan Novi malah kerasa segar banget.&quot;</p>
+<p>Rahman menyeringai rendah seraya mencubit gemas dagu mulus Novi. &quot;Tadi aja teriak ampun-ampun, ngaku nggak sanggup lagi.&quot;</p>
+<p>&quot;Ihh... itu kan ampun karena keenakan, Abi Rahman,&quot; sahut Novi merajuk manja dengan nada mendayu-dayu. &quot;Bukan minta udahan...&quot;</p>
+<p>Parjo terkekeh binal, matanya menatap liar bentuk paha mulus Novi. &quot;Berarti kalau sekarang Abi minta lagi, boleh dong?&quot;</p>
+<p>Novi melirik selangkangan Parjo yang berkilat basah, lalu tertawa renyah. &quot;Boleh, Abi sayang... Tapi emang kontol Abi masih kuat?&quot;</p>
+<p>&quot;Dih, nantangin!&quot; gertak Parjo tertawa beringas. &quot;Gua bikin nggak bisa jalan lo nanti!&quot;</p>
+<p>&quot;Hihihi... iya, percaya kok sama kontol Abi Parjo,&quot; kekeh Novi gemas. &quot;Tapi bentar ya, istirahat dulu sebentar...&quot;</p>
+<p>Rahman menyisir rambut hitam Novi yang terurai acak-acakan. &quot;Duh, sekarang ngomongnya loss banget ya. Dulu pertama kali masih malu-malu pucing.&quot;</p>
+<p>&quot;Ya kan dulu Novi nggak tahu kalau kontol Abi berdua tuh seenak ini,&quot; bisik Novi jujur seraya mengusapkan pipinya ke dada Rahman.</p>
+<p>Rahman tertawa puas. &quot;Haha! Berarti berubahnya gara-gara kontol nih ya?&quot;</p>
+<p>&quot;Iya... sebagian besar karena itu,&quot; aku Novi tersipu merah.</p>
+<p>&quot;Sebagian kecilnya karena apa dong?&quot; pancing Rahman penasaran.</p>
+<p>&quot;Karena ada yang dukung dan kasih pencerahan ke Novi...&quot;</p>
+<p>Rahman menaikkan alisnya. &quot;Oh ya? Siapa?&quot;</p>
+<p>&quot;Ada teman online Novi. Namanya Risma,&quot; jawab Novi lembut.</p>
+<p>Rahman berdeham pelan. &quot;Risma siapa?&quot;</p>
+<p>&quot;Temen curhat Novi, Abi. Dia ustadzah juga, ngajar kayak Novi,&quot; tutur sang ustadzah.</p>
+<p>Parjo menegakkan duduknya antusias. &quot;Ustadzah juga? Orangnya kayak apa, Dek?&quot;</p>
+<p>&quot;Orangnya lembut, sabar, pengertian banget, dan mau dengerin curhatan abnormal Novi... Terus dia tuh pintar masalah kodrat wanita,&quot; jelas Novi.</p>
+<p>&quot;Pintar gimana maksudnya?&quot; Parjo makin penasaran.</p>
+<p>&quot;Waktu Novi pertama kali cerita soal Abi berdua, dia sama sekali nggak marahin atau menghakimi Novi. Dia malah nenangin Novi, kasih pengertian supaya Novi berani jujur sama diri sendiri,&quot; beber Novi dengan senyum tulus.</p>
+<p>Rahman menyipitkan mata. &quot;Berarti dia tahu soal perselingkuhan kita?&quot;</p>
+<p>&quot;Iya, tahu kok.&quot;</p>
+<p>Parjo melirik Rahman. &quot;Aman nggak dia? Nggak bakal bocor ke mana-mana?&quot;</p>
+<p>&quot;Aman banget, Abi. Dia nggak bakal cerita ke siapa-siapa,&quot; jamin Novi mantap.</p>
+<p>&quot;Jadi penasaran gue,&quot; gumam Parjo terkekeh binal. &quot;Kamu pernah ketemu langsung sama orangnya?&quot;</p>
+<p>&quot;Belum pernah, Abi. Hubungan kami cuma lewat telepon,&quot; jawab Novi.</p>
+<p>&quot;Sekarang bisa dihubungi nggak?&quot; tanya Parjo menantang.</p>
+<p>Novi mengangguk. &quot;Bisa kayaknya...&quot;</p>
+<p>&quot;Coba hubungin dong, jadi penasaran Abi,&quot; bujuk Rahman menyenggol pundak Novi.</p>
+<p>&quot;Novi coba dulu ya... Novi juga punya utang kabar sama dia. Tapi Abi berdua diam dulu ya, jangan bersuara. Kalau dia tahu ada kalian di sini, nanti dia malu. Eh, tapi HP Novi ketinggalan di kamar tamu... Abi tolong ambilin dong,&quot; rengek Novi manja.</p>
+<p>Parjo bangkit berlutut, melangkah cepat ke kamar tamu dan kembali membawa ponsel pintar Novi. Novi menerima ponselnya, menggeser layar, lalu menyalakan mode loudspeaker saat panggilan Telegram terhubung. Nada sambung berbunyi tiga kali sebelum suara lembut terdengar dari seberang.</p>
+<p>&quot;Assalamu'alaikum, Ukhti Novi!&quot; sapa suara di seberang telepon dengan nada hangat.</p>
+<p>&quot;Wa'alaikumussalam, Ustadzah Risma... Lagi sibuk nggak?&quot; balas Novi ceria.</p>
+<p>&quot;Nggak kok, ini baru selesai melipat baju. Apa kabar, Ukhti? Lama nggak nelepon,&quot; sahut Risma renyah.</p>
+<p>&quot;Alhamdulillah, baik, Ustadzah. Maaf ya baru sempat hubungin. Ustadzah sendiri sehat?&quot;</p>
+<p>&quot;Sehat, Alhamdulillah. Suami sama anakmu gimana? Sehat juga?&quot;</p>
+<p>&quot;Sehat juga, Ustadzah... Tapi kebetulan Mas Ruri lagi dinas ke Bandung, Yanda lagi di tempat pengasuhan,&quot; jelas Novi melirik Rahman dan Parjo di kiri-kanannya.</p>
+<p>&quot;Oh, sendirian di rumah dong?&quot; tanya Risma.</p>
+<p>Novi tersenyum binal, melirik dua pejantan telanjang yang menontonnya. &quot;Iya... begitulah, Ustadzah...&quot;</p>
+<p>Risma tertawa geli di seberang sana. &quot;Kok jawabnya gitu? Pasti kamu lagi macam-macam ya?&quot;</p>
+<p>&quot;Hihihi... Ustadzah tahu aja deh,&quot; kekeh Novi tersipu.</p>
+<p>&quot;Sebentar ya, aku kunci pintu kamar dulu. Suamiku lagi di depan,&quot; ujar Risma. Terdengar bunyi klik putaran kunci pintu dari telepon.</p>
+<p>Dengan suara yang dipelankan, Risma kembali bersuara, &quot;Oke, udah aman. Gimana-gimana? Ada cerita seru apa hari ini, Ukhti?&quot;</p>
+<p>Novi mendesah halus seraya memilin seprai. &quot;Ya... seperti itulah, Ustadzah... Ustadzah pasti paham...&quot;</p>
+<p>&quot;Haha, ustadzah ngerti banget! Pasti seru banget dong ya?&quot; goda Risma.</p>
+<p>&quot;Banget, Ustadzah! Enak banget...&quot; sahut Novi tanpa ragu.</p>
+<p>&quot;Eh bentar, terakhir kamu cerita kan jalan kamu masih susah tuh habis dihajar mereka? Udah enakan sekarang?&quot;</p>
+<p>&quot;Udah sembuh total, Ustadzah. Tiga hari udah enakan kok,&quot; jawab Novi.</p>
+<p>&quot;Waktu itu suamimu nggak curiga sama sekali?&quot;</p>
+<p>&quot;Sempat tanya sih, tapi aku bilang paha dalamku kram gara-gara kepeleset pas ngepel. Jadinya dia percaya-percaya aja,&quot; kekeh Novi.</p>
+<p>&quot;Oh ya? Terus?&quot;</p>
+<p>&quot;Ya habis itu terpaksa bohongin suamiku terus sampai sembuh.&quot;</p>
+<p>Risma tertawa geli. &quot;Haha, ada muncul deg-degan nggak pas bohongin suamimu gitu?&quot;</p>
+<p>&quot;Ya deg-degan banget lah, Ustadzah... Tapi yang jauh bikin lebih deg-degan tuh malah beberapa malam habis itu...&quot;</p>
+<p>Risma penasaran. &quot;Memangnya kenapa, Ukhti?&quot;</p>
+<p>&quot;Mas Ruri kebetulan minta jatah kan... Nah, pas punya dia mulai masuk, dia tiba-tiba berhenti gerak. Terus dia bilang, 'Kok rasanya beda banget ya, Dek?'&quot; cerita Novi.</p>
+<p>&quot;Wah! Beda gimana katanya?&quot;</p>
+<p>&quot;Katanya liangku rasanya jauh lebih lembut, lebih empuk dari biasanya!&quot;</p>
+<p>&quot;Astaga! Berarti dia kerasa punyamu berubah?&quot; tanya Risma kaget bercampur geli.</p>
+<p>&quot;Iya, dia kerasa ada yang berubah! Dan aku deg-degan banget Ustadzah, sampai mendadak gak bisa ngomong apa-apa!&quot;</p>
+<p>&quot;Terus-terus, dia nanya atau curiga nggak kenapa punyamu bisa berubah gitu?&quot;</p>
+<p>Novi terkekeh renyah. &quot;Untungnya nggak! Dia malah nebak kalau aku rajin latihan senam kegel!&quot;</p>
+<p>Risma menahan tawa sampai terdengar desakan kekehan di telepon. &quot;Terus kamu respon apa?&quot;</p>
+<p>&quot;Aku iyain aja! Aku bilang, 'Iya Mas, biar Mas makin betah di rumah' hihihi...&quot;</p>
+<p>&quot;Pinter banget kamu! Dia pasti seneng banget tuh!&quot;</p>
+<p>&quot;Dia seneng banget Ustadzah, akunya yang deg-degan setengah mati!&quot;</p>
+<p>Mendengar cerita polos itu, Parjo di samping kasur sampai membenamkan mukanya ke bantal abu-abu, bahunya berguncang-guncang menahan tawa heboh.</p>
+<p>Risma terkekeh. &quot;Hihihi... Berarti sejauh ini aman banget ya, Ukhti?&quot;</p>
+<p>&quot;Aman sih, Ustadzah... Tapi tadi pagi hampir nggak aman juga,&quot; desah Novi.</p>
+<p>&quot;Maksudnya gimana?&quot;</p>
+<p>&quot;Tadi pagi Mas Ruri nelepon pas mereka berdua lagi di sini, lagi nggempur Novi...&quot;</p>
+<p>Risma kaget. &quot;Kamu angkat?!&quot;</p>
+<p>&quot;Aku angkat lah, takut dia curiga kalau nggak diangkat. Eh, mereka malah jahil banget! Novi sampai menjerit kencang!&quot;</p>
+<p>&quot;Ya ampun! Ruri denger jeritanmu?&quot;</p>
+<p>&quot;Denger! Dia panik banget nanya aku kenapa. Langsung aku bilang ada cicak lewat!&quot;</p>
+<p>Risma terbahak-bahak. &quot;Dan dia percaya gitu aja?&quot;</p>
+<p>&quot;Percaya lah Ustadzah, kan aku ngomongnya jujur...&quot;</p>
+<p>&quot;Haha, jujur gimana?&quot;</p>
+<p>Novi menyeringai binal. &quot;Iya jujur, kan emang ada cicak di kamar... Tapi cicaknya nakal banget dan punya batang gede!&quot;</p>
+<p>Risma tertawa geli. &quot;Hihihi... Duh, omongan ukhti kita sekarang mulai nakal ya!&quot;</p>
+<p>&quot;Ajaran pria-pria mesum ini Ustadzah! Aku diwajibin ngomong kasar buat dapet enak,&quot; bisik Novi merajuk manja.</p>
+<p>&quot;Hmmm... Terus suamimu ngomong apa lagi?&quot;</p>
+<p>Novi mendesah pelan, tatapannya meredup. &quot;Gak ada sih Ustadzah... Cuma yang bikin Novi agak terenyuh, sebelum nutup telepon dia masih perhatian banget. Jadi ada rasa aneh yang muncul...&quot;</p>
+<p>Jeda sejenak. Tawa Risma mereda di seberang sana. Pandangan mata Novi jatuh pada bingkai foto pernikahan di lantai yang masih telungkup.</p>
+<p>Risma berdeham halus. &quot;Hmm... Kepikiran rasa bersalah ya, Ukhti?&quot;</p>
+<p>Novi mengangguk pelan meski tak terlihat. &quot;Sedikit sih, Ustadzah. Ustadzah pernah ngerasa gitu juga nggak?&quot;</p>
+<p>&quot;Pernah lah... Apalagi kalau suamiku lagi baik-baiknya,&quot; aku Risma lirih.</p>
+<p>&quot;Nggak pernah kepikiran buat berhenti?&quot; tanya Novi.</p>
+<p>&quot;Pernah nyoba kok. Aku sengaja nggak hubungin selingkuhanku itu,&quot; jawab Risma.</p>
+<p>&quot;Terus berhasil?&quot;</p>
+<p>&quot;Cuma tahan empat hari! Habis itu aku sendiri yang kegatalan nyariin dia lagi... Ya emang kalau udah kecantol batang gede tuh susah berhentinya, Ukhti. Jadinya ya udah, nikmatin aja! Kalau kamu sekarang gimana, masih kepikiran?&quot;</p>
+<p>Novi tertawa renyah, melirik batang Rahman dan Parjo. &quot;Hihihi... Habis dienakin lagi sama mereka, rasa bersalahnya langsung hilang Ustadzah! Sekarang udah gak kepikiran lagi!&quot;</p>
+<p>Risma terkekeh geleng-geleng. &quot;Wah... Kamu kayanya jauh lebih liar dari aku deh, Ukhti!&quot;</p>
+<p>&quot;Yaa enggak atuh, masih Ustadzah Risma yang lebih liar hihihi...&quot;</p>
+<p>&quot;Dih, malah dilempar balik! Tapi aku seneng deh denger kamu udah kelihatan jauh lebih ceria sekarang.&quot;</p>
+<p>&quot;Hehe, kerasa banget ya Ustadzah?&quot;</p>
+<p>&quot;He-em, nada suaramu kerasa banget bedanya dari waktu pertama kali teleponan dulu.&quot;</p>
+<p>Novi mendesah nikmat. &quot;Heee... Soalnya sekarang bisa kapan aja dapet enak Ustadzah. Jadi kayanya tubuh sama pikiranku jadi lebih plong!&quot;</p>
+<p>Risma mendesah iri. &quot;Ihhh... Enaknya! Aku sekarang gak bisa kayak gitu lagi, Ukhti...&quot;</p>
+<p>Novi terkejut. &quot;Loh, kenapa Ustadzah?&quot;</p>
+<p>&quot;Dia pindah kerjaan, Ukhti... Agak jauh dari sini,&quot; tutur Risma dengan nada lemas.</p>
+<p>&quot;Sekarang masih sering ketemu?&quot;</p>
+<p>&quot;Udah jarang banget. Terakhir ketemu dua minggu lalu. Waktu aku ajak ketemu lebih sering, dia gak bisa terus... Katanya lagi sibuk proyek.&quot;</p>
+<p>&quot;Ustadzah percaya?&quot;</p>
+<p>&quot;Aku pilih percaya aja lah, yang penting kalau ketemu aku masih dapet enak...&quot;</p>
+<p>Parjo melirik Rahman dengan alis terangkat: dia punya selingkuhan juga? Novi yang baru menyadari loudspeaker ponselnya masih menyala mendadak panik. Ia ingin menghentikan pembicaraan Risma, tapi bingung caranya tanpa ketahuan.</p>
+<p>&quot;Aku doain yang terbaik deh buat Ustadzah Risma...&quot; bisik Novi.</p>
+<p>&quot;Makanya aku iri banget sama kamu Ukhti... Soalnya dua kuli kamu kerja di sebelah rumah persis, jadi kamu bisa dapet jatah terus!&quot; ujar Risma blak-blakan.</p>
+<p>Novi menarik napas. &quot;Sekarang iya Ustadzah... Tapi proyek mereka sebentar lagi kan selesai.&quot;</p>
+<p>&quot;Lah? Terus mereka bakal pindah?&quot;</p>
+<p>&quot;Tadinya begitu... Tapi ada rasa gak rela mereka pergi. Jadi aku janjiin bakal nyariin kerjaan proyek di dekat sini dengan gaji yang lebih gede. Akhirnya mereka mau tetap di sini!&quot; tutur Novi posesif.</p>
+<p>Risma terkekeh kagum. &quot;Wah... Sudah sampai segitunya ya Ukhti? Hihihi...&quot;</p>
+<p>&quot;He-em... Aku juga kaget sama diriku sendiri, kok bisa ada rasa gak rela gitu ya Ustadzah...&quot;</p>
+<p>&quot;Kayanya udah muncul rasa sayang tuh, Ukhti...&quot;</p>
+<p>Novi tersenyum manis, melirik Rahman. &quot;Iya... Kayaknya memang udah sayang Ustadzah.&quot;</p>
+<p>Mendengar itu, Rahman yang gemas langsung menunduk dan mendaratkan kecupan hangat berbunyi muach! di kening Novi. Bunyinya terdengar cukup nyaring menembus mikrofon.</p>
+<p>Tiba-tiba suara Risma tercekat di seberang sana. &quot;Nov... itu suara apa tadi?&quot;</p>
+<p>Novi terperanjat, membelalakkan mata seraya memukul pelan paha Rahman. &quot;U-ustadzah... Jangan marah ya... Mereka berdua sebenarnya ada di sini...&quot;</p>
+<p>&quot;Di situ?! Dari kapan?!&quot; seru Risma kaget setengah mati.</p>
+<p>&quot;Dari awal teleponan tadi... Teleponnya aku loudspeaker...&quot; cicit Novi tersipu.</p>
+<p>&quot;Novi! Berarti... Berarti semua ceritaku tadi kedengeran sama mereka?!&quot; jerit Risma panik.</p>
+<p>Novi meringis manja. &quot;Maaf ya Ustadzah... Aku nggak nyangka obrolan kita bakal sejauh ini...&quot;</p>
+<p>Rahman mendekatkan wajahnya ke mikrofon ponsel, menyapa dengan suara baritonnya yang berat dan santun. &quot;Maaf ya, Bu Ustadzah... Saya Rahman. Rahasia Ibu aman kok sama kami.&quot;</p>
+<p>Parjo tak mau kalah, ikut menimpalinya seraya menyeringai binal. &quot;Saya Parjo, Bu Ustadzah... Saya yang tadi pagi jadi cicak nakalnya Ustadzah Novi!&quot;</p>
+<p>Hening sejenak di seberang telepon. Lalu, desakan tawa yang ditahan mendadak pecah dari mulut Ustadzah Risma.</p>
+<p>&quot;Ihh... Iya, salam kenal Mas Rahman, Mas Parjo... Saya Ustadzah Risma,&quot; sahut Risma dengan tawa geli yang amat renyah.</p>
+<p>Novi bernapas lega. &quot;Ustadzah gak marah kan?&quot;</p>
+<p>&quot;Hmm... Enggak kok Ukhti, asal mas-masnya bisa jaga rahasia ya...&quot;</p>
+<p>Novi tertawa renyah. &quot;Nggak bakal bocor Ustadzah! Soalnya aku punya senjata ampuh buat bikin mereka diam... Ya kan Abi Rahman, Abi Parjo?&quot;</p>
+<p>&quot;Hahaha! Iya, Abi gak bakalan cerita apa-apa kok,&quot; kekeh Rahman.</p>
+<p>&quot;Abi juga siap bungkam,&quot; tambah Parjo.</p>
+<p>Risma tertawa menggoda. &quot;Duhhh... Panggilannya udah Abi-Umi aja nih kayanya?&quot;</p>
+<p>Novi menggoyangkan bahunya manja. &quot;Hee... Iya Ustadzah, mereka udah jadi suami-suamiku di kamar ini. Makanya aku panggil Abi...&quot;</p>
+<p>&quot;Hahaha! Bener-bener udah kecantol berat kamu Ukhti! Aku jadi penasaran deh bentukan Mas Parjo sama Mas Rahman kayak apa... Nyalain videocall-nya dong Ukhti!&quot; pinta Risma penasaran.</p>
+<p>Novi menarik selimut sutra abu-abu menutup dadanya yang polos hingga sebatas ketiak. Rahman dan Parjo merapat di sisi kiri dan kanan Novi, menatap ke layar ponsel saat tombol video call diaktifkan.</p>
+<p>Layar ponsel menyala, menampilkan paras Ustadzah Risma yang anggun, berwajah teduh dan membingkai kepalanya dengan jilbab instan yang rapi.</p>
+<p>Novi tersenyum lebar. &quot;Akhirnya bisa liat muka Ustadzah Risma juga! Cantik banget!&quot;</p>
+<p>&quot;Kamu yang cantik, Ukhti... Pantesan mereka nurut banget sama kamu,&quot; puji Risma menatapi layar. &quot;Itu lagi di kamar siapa?&quot;</p>
+<p>&quot;Kamar aku sama Mas Ruri,&quot; aku Novi binal.</p>
+<p>Risma membelalak takjub. &quot;Berani banget! Mentang-mentang Ruri lagi di Bandung ya! Yang mana Mas Rahman?&quot;</p>
+<p>Rahman tersenyum tegap di kamera. &quot;Saya, Bu Ustadzah...&quot;</p>
+<p>&quot;Gagah banget ya... Satunya lagi Mas Parjo ya? Gagah juga! Pantesan Ukhti Novi jadi jatuh cinta setengah mati,&quot; sahut Risma tertawa geli.</p>
+<p>Novi mengerucutkan bibirnya manja. &quot;Boleh muji ya Ustadzah, tapi jangan naksir lho! Ini punya aku soalnya!&quot;</p>
+<p>Risma terbahak-bahak. &quot;Yaa ilah, cemburuan banget! Tenang Ukhti sayang, nggak bakal kuambil kok!&quot;</p>
+<p>Rahman berdeham santun menatap layar. &quot;Bu Ustadzah, saya mau bilang terima kasih banyak ya. Kata Novi, Ibu yang udah bikin dia berani buka diri.&quot;</p>
+<p>Risma tersenyum lembut. &quot;Aku cuma nyaranin aja kok, Mas. Yang berani mutusin tetap Novi sendiri.&quot;</p>
+<p>&quot;Tetap aja, Bu,&quot; sahut Rahman jujur. &quot;Kalau nggak ada pencerahan dari Ibu, mungkin Novi sampai sekarang cuma berani ngintip kami kerja dari balik jendela.&quot;</p>
+<p>Novi memukul paha Rahman pura-pura galak. &quot;Abi! Udah dibilang bukan ngintip juga!&quot;</p>
+<p>Risma tertawa renyah. &quot;Hihihi! Aku udah tahu kok Mas Rahman... Itu cerita pertama yang disampaiin Novi ke aku!&quot;</p>
+<p>Tawa Risma perlahan mereda. Pandangannya di layar menatap lembut ketiga orang itu.</p>
+<p>&quot;Tapi aku titip Novi ya, Mas Rahman, Mas Parjo...&quot; bisik Risma tulus. &quot;Dia udah telanjur sayang banget kayanya tuh sama kalian. Jangan dimainin hatinya ya... Tapi kalau mau mainin tubuhnya sih boleh banget!&quot;</p>
+<p>Parjo terbahak binal mendengar kelakar Risma. &quot;Haha! Nggak bakal kami mainin hatinya, Bu! Mana mungkin... Novi ini juaranya kalau soal jadi pemuas pria!&quot;</p>
+<p>Novi tersipu merah padam mendengarnya, lalu refleks mendaratkan ciuman manis di pipi legam Parjo.</p>
+<p>Risma makin penasaran. &quot;Wah, juara? Emang sejauh mana kelakuannya, Mas Parjo?&quot;</p>
+<p>Parjo menyeringai lebar. &quot;Haha! Saya kasih tahu yang baru aja terjadi ya Bu Ustadzah... Kebetulan saya kan punya fantasi aneh. Dulu pernah saya sampein ke beberapa cewek, eh mereka malah marah dan nampar saya. Pas sama istri nakal kita ini, saya kira dia bakal marah besar karena kan statusnya Ustadzah... Eh, dia malah nurut dan ngelakuin sampai tuntas! Hahaha!&quot;</p>
+<p>Risma membelalak. &quot;Waw, waw! Emang fantasi apa Mas?&quot;</p>
+<p>Novi menutup wajahnya yang merah padam. &quot;Jangan dijawab Abiiii! Malu tahu!&quot;</p>
+<p>&quot;Haha, dikit aja ya Sayang,&quot; kekeh Parjo.</p>
+<p>Risma membujuk. &quot;Iya nih Ukhti, pelit banget! Ayo kasih tahu Ustadzah, Mas Parjo... Fantasi apa yang diturutin Ukhti Novi?&quot;</p>
+<p>Parjo tertawa puas. &quot;Dia bersedia berwudhu pakai peju saya sama Rahman, Bu Ustadzah! Habis itu dia langsung salat kayak biasa! Hahaha!&quot;</p>
+<p>Risma melongo hebat di layar. &quot;HAHHH?! Beneran Ukhti?!&quot;</p>
+<p>Novi merajuk manja seraya menggoyangkan bahunya. &quot;Ihhh Abi mah malu-maluin ih! Iya Ustadzah... Habisnya dia ngerengek terus kayak anak kecil, pakai alasan dia non-muslim lah, imajinasinya udah di ubun-ubun lah...&quot;</p>
+<p>Risma terbahak-bahak sampai menepuk mejanya di seberang sana. &quot;Hahaha! Gila kamu Ukhti! Tapi itu bentuk pelayanan wanita paling keren dan ekstrim sih! Aku aja belum tentu berani dan mau lho!&quot;</p>
+<p>Novi tersenyum binal. &quot;Yaa kalau yang minta bukan mereka, aku juga gak bakal mau Ustadzah...&quot;</p>
+<p>&quot;Haha, kayaknya aku deh yang harus belajar banyak dari kamu sekarang Ukhti! Kamu liar banget! Tapi bentar, Mas Parjo ini non-muslim?&quot; tanya Risma memastikan.</p>
+<p>&quot;Iya bener, Bu Ustadzah,&quot; jawab Parjo.</p>
+<p>Risma menggeleng kagum. &quot;Ah, pantesan fantasinya begitu! Tapi aku salut banget sama kamu Ukhti... Bener-bener liar! Pria non-muslim minta kamu lecehin ibadahmu sendiri, tapi kamu turutin demi nyenangin dia... Itu sih udah tingkat tertinggi dalam pelayanan betina ke pejantannya!&quot;</p>
+<p>Novi tersipu manis. &quot;Ihh Ustadzah mah... Ya kan demi berbakti sama pria yang bisa muasin aku, hee...&quot;</p>
+<p>&quot;Iya gak apa-apa Ukhti, malah bagus! Ustadzah dukung penuh kok! Terus-terus, apa lagi kelakuan liar ukhti kita ini, Mas Rahman?&quot; pancing Risma lagi.</p>
+<p>Rahman terkekeh rendah. &quot;Haha, mungkin ini bukan kenakalan ya Bu Ustadzah, tapi menurut kami liar banget... Pas kami bilang mau pindah proyek, dia malah nawarin bayarin gaji kami demi bisa tetap deket sama batang perkasa kami! Hahaha!&quot;</p>
+<p>Risma terperanjat geli. &quot;Hihi! Berarti Ukhti Novi yang nafkahin kalian berdua?!&quot;</p>
+<p>&quot;Nah itu!&quot; gelak Rahman. &quot;Padahal kan biasanya yang laki yang nafkahin... Ini malah perempuannya yang nafkahin kuli, mana perempuannya udah punya suami sah lagi! Hahaha!&quot;</p>
+<p>Novi memanyunkan bibirnya. &quot;Ya kan biar Abi nggak pergi jauh-jauh dari Novi...&quot;</p>
+<p>Risma tertawa bahagia. &quot;Hihi, beneran udah gak bisa lepas dari mereka kamu Ukhti! Sampai rela berkorban gitu...&quot;</p>
+<p>Novi mendesah pasrah. &quot;Ya selama Novi masih mampu, ya gak apa-apa kan Ustadzah?&quot;</p>
+<p>&quot;Iya bener, gak apa-apa... Yang penting kamu happy dan puas Ukhti! Tapi Mas Rahman sama Mas Parjo juga jangan pernah khianatin pengorbanan dia lho ya!&quot; tegas Risma.</p>
+<p>Novi melirik kedua pejantannya. &quot;Tuh dengerin Abi kata Ustadzah Risma! Novi udah banyak berkorban buat kalian, awas kalau kalian berkhianat!&quot;</p>
+<p>&quot;Hehehe, tenang... Aman kok,&quot; kekeh Rahman.</p>
+<p>&quot;Siap, Bu Ustadzah!&quot; timpal Parjo.</p>
+<p>Risma menyipitkan mata penuh selidik. &quot;Terus ada lagi gak? Kayaknya banyak banget keliarannya Ukhti Novi nih...&quot;</p>
+<p>Parjo tertawa binal. &quot;Ada satu lagi Bu Ustadzah!&quot;</p>
+<p>Novi memukul paha Parjo. &quot;Ihh Abi udah cukup! Malu tahu kalau diceritain semua!&quot;</p>
+<p>&quot;Hehe, iya deh... Tapi satu lagi ya Sayang,&quot; bujuk Parjo.</p>
+<p>Risma menyemangati. &quot;Udah, hiraukan aja dia Mas! Ayo ceritain Mas!&quot;</p>
+<p>Parjo tertawa puas. &quot;Haha oke Bu Ustadzah... Tahu gak kalau sekarang doanya Ustadzah Novi ini bukan lagi doa umum? Doanya sekarang minta biar memeknya bisa segera melar, biar bisa nampung punya kami berdua sekaligus, supaya kami gak kesulitan lagi pas merojok rahimnya! Hahaha!&quot;</p>
+<p>Risma melongo binal. &quot;Wawww! Segitunya?! Emang masih sulit gerak kah? Sesempit itu punyamu Ukhti?&quot;</p>
+<p>Parjo menjawab antusias. &quot;Awal-awal gila sempit banget Bu Ustadzah! Sekarang-sekarang sih udah mulai lancar melar! Hahaha!&quot;</p>
+<p>Novi menutup wajahnya dengan kedua telapak tangan. &quot;Ihhh Abi mahhh udah atuh! Merah banget nih muka Novi!&quot;</p>
+<p>Risma terbahak-bahak di layar. &quot;Ya ampun! Pantesan suamimu ngerasa beda banget pas masuk ya Ukhti! Hihihi!&quot;</p>
+<p>Novi melipat tangannya di dada seraya memajukan bibirnya tebal-tebal. &quot;Terus aja... Puas-puasin ngetawain Novi!&quot;</p>
+<p>Risma menyemangati. &quot;Hihihi, tapi seneng kan Ukhti? Keliaranmu diakui dan dipuja banget sama mereka!&quot;</p>
+<p>Rahman terkekeh seraya mengelus pundak polos Novi. &quot;Hahaha... Dududuh, istri binal kita ngambek nih. Tapi baikinnya gampang banget lho Bu Ustadzah.&quot;</p>
+<p>Risma penasaran. &quot;Oh ya? Gimana caranya?&quot;</p>
+<p>Rahman menyeringai binal. &quot;Sodorin aja punya kami ke mulutnya... Langsung lupa tuh sama ngambeknya!&quot;</p>
+<p>Risma terbahak sampai memegangi perutnya. &quot;Hahaha! Ya Allah, Ukhti! Semurah itu kah kamu di depan kontol mereka?&quot;</p>
+<p>Novi mendesah pelan seraya menyunggingkan senyum binal. &quot;Ya... kan enak Ustadzah...&quot;</p>
+<p>Sedetik hening, lalu tawa mereka bertiga meledak bersamaan. Novi menarik selimut dan menutup seluruh mukanya, ikut tertawa berderai di balik kain.</p>
+<p>Novi perlahan menurunkan selimutnya, menatap layar dengan mata berbinar nakal. &quot;Ustadzah Risma jangan ketawa kenceng-kenceng ya... Ustadzah juga sama aja!&quot;</p>
+<p>Risma menaikkan alisnya. &quot;Sama apanya? Aku nggak pernah nafkahin selingkuhanku kok!&quot;</p>
+<p>Novi menyeringai licik. &quot;Tapi Ustadzah kecintaan juga kan? Sampai rela diikat sama diperkosa segala sama selingkuhan Ustadzah!&quot;</p>
+<p>Tawa Risma seketika lenyap total di layar. Parjo yang mendengar kata 'diikat' langsung duduk tegak dengan mata membelalak.</p>
+<p>&quot;Diikat?! Serius, Bu Ustadzah?!&quot; seru Parjo antusias.</p>
+<p>Wajah Risma berubah merah padam di seberang telepon. &quot;Ukhti! Itu kan rahasia pribadi kita!&quot;</p>
+<p>Novi terkekeh puas. &quot;Tadi aib Novi dibongkar semua sama Ustadzah, Ustadzah paling kenceng ketawanya!&quot;</p>
+<p>Rahman ikut penasaran. &quot;Emang Bu Risma sukanya gitu ya?&quot;</p>
+<p>Novi membeberkan rahasia sahabatnya. &quot;Iya, Abi... Suaranya emang lembut begini kalau ceramah, tapi kalau di ranjang sukanya yang galak! Kalau dialusin malah nggak mempan, jadi harus dikasarin!&quot;</p>
+<p>Risma menutup wajahnya dengan kedua tangan di seberang kamera. &quot;Udah, Ukhti... Malu...&quot;</p>
+<p>Novi melanjutkan seraya tertawa binal. &quot;Dia tuh suka pura-pura ngelawan dan merontak, biar selingkuhannya makin beringas ngedominasi!&quot;</p>
+<p>Parjo menggeleng-geleng kagum. &quot;Waduh... Nggak kelihatan sama sekali lho dari mukanya Bu Ustadzah!&quot;</p>
+<p>Risma membela diri dari balik tangannya. &quot;Ya masa aku harus pasang pengumuman di jilbabku, Mas?&quot;</p>
+<p>Tawa heboh kembali meledak di antara mereka berempat.</p>
+<p>Risma akhirnya menghela napas pasrah. &quot;Udah, udah... Aku nyerah deh! Kita impas ya Ukhti!&quot;</p>
+<p>Novi tersenyum puas. &quot;Janji nggak ngetawain Novi lagi?&quot;</p>
+<p>Risma tersenyum manis. &quot;Janji! Sampai besok... hihi.&quot;</p>
+<p>Tiba-tiba, dari seberang saluran telepon Risma, terdengar suara ketukan pintu dan panggilan bariton seorang pria dari luar kamarnya.</p>
+<p>&quot;Ibu? Ibu... Bisa tolong buatin kopi hangat buat tamu di depan?&quot;</p>
+<p>Risma menoleh kaget ke arah pintu kamarnya. &quot;Iya, Mas! Sebentar!&quot;</p>
+<p>Risma kembali menatap layar ponselnya, berbisik terburu-buru. &quot;Aku pamit dulu ya... Udah dicariin suamiku nih.&quot;</p>
+<p>Rahman tersenyum santun. &quot;Iya, Bu Ustadzah... Makasih banyak udah mau kenalan sama kami.&quot;</p>
+<p>Parjo melambaikan tangan. &quot;Kapan-kapan sambung video call lagi ya Bu... Rahasianya aman di kami!&quot;</p>
+<p>Risma mengangguk penuh arti. &quot;Awas kalau bocor ya... Kalian berdua juga hati-hati di sana. Senang-senang boleh, tapi ceroboh jangan!&quot;</p>
+<p>Novi menyemangati sahabatnya. &quot;Ustadzah Risma juga semangat ya! Hubungin aja orangnya... Daripada kelamaan diambil orang lain!&quot;</p>
+<p>Risma mendesah pelan. &quot;Kalau dia belum bisa ketemu gimana?&quot;</p>
+<p>&quot;Ya samperin langsung! Dulu Ustadzah sendiri kan yang bilangin aku gitu?&quot; goda Novi.</p>
+<p>Risma mengulas senyum tipis yang sarat akan dahaga tersembunyi. &quot;Pinter kamu sekarang... Ya udah, Assalamu'alaikum.&quot;</p>
+<p>Bertiga serempak menjawab, &quot;Wa'alaikumussalam...&quot;</p>
+<p>Layar ponsel seketika mati.</p>
+<p>Di rumahnya yang hening, pipi Ustadzah Risma masih terasa hangat dan merona merah. Di telinganya masih bergaung tawa binal Novi dan dua kuli berbadan kekar itu. Suasana kamarnya mendadak terasa jauh lebih sepi dan dingin daripada sebelum telepon berdering.</p>
+<p>Kerinduan biologis yang tertahan mendadak membakar ulu hatinya. Teringat ucapan Novi, jemari lentik Risma dengan gemetar membuka aplikasi pesan dan mengetikkan satu kalimat ke nomor selingkuhannya: &quot;Malam ini bisa ketemu? Aku kangen banget...&quot;</p>
+<p>Risma keluar dari kamar, melangkah ke dapur untuk menyeduh kopi. Suaminya yang duduk di ruang tamu menoleh.</p>
+<p>&quot;Teleponan sama siapa bu? Ketawanya kenceng banget sampai ke depan.&quot;</p>
+<p>Risma mengulas senyum alimnya yang sempurna. &quot;Sama temen ustadzah, Mas... Lagi cerita soal senam.&quot;</p>
+<p>&quot;Senam apa?&quot; tanya suaminya polos.</p>
+<p>&quot;Senam kegel, Mas...&quot; jawab Risma lembut.</p>
+<p>Tepat saat Risma menuang air panas ke cangkir, ponsel di saku gamisnya bergetar. Risma merogohnya cepat. Sebuah pesan balasan masuk dari pria simpanannya: &quot;Malam ini nggak bisa ke sana. Minggu depan ya.&quot;</p>
+<p>Mata Risma berkilat lapar. Jemarinya tanpa ragu mengetik balasan cepat: &quot;Aku yang ke sana malam ini. Kamu posisi di mana sekarang?&quot;</p>
+<p>Ia menatap layar ponselnya lama dengan napas berdesir, sebelum akhirnya menekan tombol kirim.</p>
+</main><script>let size=19;const root=document.documentElement;document.getElementById('theme').onclick=()=>{let dark=root.classList.toggle('dark');document.getElementById('theme').textContent=dark?'Mode terang':'Mode gelap'};function resize(n){size=Math.max(14,Math.min(30,size+n));root.style.setProperty('--font',size+'px')}document.getElementById('smaller').onclick=()=>resize(-1);document.getElementById('larger').onclick=()=>resize(1);function progress(){let h=root.scrollHeight-innerHeight;document.getElementById('progress').style.width=(h>0?scrollY/h*100:0)+'%'}addEventListener('scroll',progress,{passive:true});addEventListener('resize',progress);progress();</script></body></html>
